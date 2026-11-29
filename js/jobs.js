@@ -29,7 +29,8 @@
       bookT: "Pick a time to talk", bookP: "Choose a time that works for you and a Hub Zone recruiter will call you.", bookBtn: "Book a call",
       callT: "We'll call you", callP: "A Hub Zone recruiter will call or email you within 1 business day. Need us sooner? Call or text (843) 267-5538, every day 7:00 AM – 9:00 PM.",
       jobType: { "Full-time": "Full-time", "Part-time": "Part-time", "Contract": "Contract" },
-      work: { "On-site": "On-site", "Hybrid": "Hybrid", "Remote": "Remote" }
+      work: { "On-site": "On-site", "Hybrid": "Hybrid", "Remote": "Remote" },
+      cats: {}
     },
     es: {
       count: (n) => n === 1 ? "1 empleo abierto" : `${n} empleos abiertos`,
@@ -53,12 +54,15 @@
       bookT: "Escoja una hora para hablar", bookP: "Escoja la hora que le convenga y un reclutador de Hub Zone le llamará.", bookBtn: "Reservar llamada",
       callT: "Le llamaremos", callP: "Un reclutador de Hub Zone le llamará o escribirá en 1 día laborable. ¿Lo necesita antes? Llame o envíe texto al (843) 267-5538, todos los días de 7:00 AM a 9:00 PM.",
       jobType: { "Full-time": "Tiempo completo", "Part-time": "Medio tiempo", "Contract": "Contrato" },
-      work: { "On-site": "Presencial", "Hybrid": "Híbrido", "Remote": "Remoto" }
+      work: { "On-site": "Presencial", "Hybrid": "Híbrido", "Remote": "Remoto" },
+      cats: { "Accounting & Finance": "Contabilidad y Finanzas", "Engineering": "Ingeniería", "Sales": "Ventas", "Information Technology": "Tecnología (IT)", "Human Resources": "Recursos Humanos" }
     }
   };
   const lang = () => (document.documentElement.lang === "es" ? "es" : "en");
   const t = () => T[lang()];
   const tr = (map, v) => (map && map[v]) || v;
+  // Job content in the picked language: Spanish fields from data/jobs-es.js, English for anything missing.
+  const inLang = (j) => (lang() === "es" && window.HZ_JOBS_ES && window.HZ_JOBS_ES[j.id]) ? { ...j, ...window.HZ_JOBS_ES[j.id] } : j;
 
   async function loadJobs() {
     return (window.HZ_JOBS || []).filter((j) => j.status === "open").sort((a, b) => b.postedAt.localeCompare(a.postedAt));
@@ -86,7 +90,7 @@
 
   function fillFilters() {
     const L = t();
-    fillSelect(els.cat, jobs.map((j) => j.category), L.allCat);
+    fillSelect(els.cat, jobs.map((j) => j.category), L.allCat, L.cats);
     fillSelect(els.loc, jobs.map((j) => j.city), L.allLoc);
     els.clear.textContent = L.clear;
   }
@@ -103,13 +107,13 @@
     const q = els.q.value.trim().toLowerCase();
     const cat = els.cat.value, loc = els.loc.value;
     const list = jobs.filter((j) =>
-      (!q || [j.title, j.summary, j.category, j.industry, j.city].join(" ").toLowerCase().includes(q)) &&
+      (!q || [j, inLang(j)].map((x) => [x.title, x.summary, x.category, tr(L.cats, x.category), x.industry, x.city].join(" ")).join(" ").toLowerCase().includes(q)) &&
       (!cat || j.category === cat) && (!loc || j.city === loc));
     els.count.textContent = L.count(list.length);
     els.clear.hidden = !filtersOn();
-    els.grid.innerHTML = list.length ? list.map((j) => `
+    els.grid.innerHTML = list.length ? list.map(inLang).map((j) => `
       <button class="job-card" type="button" data-id="${esc(j.id)}">
-        <span class="card-top"><span class="cat">${esc(j.category)}</span></span>
+        <span class="card-top"><span class="cat">${esc(tr(L.cats, j.category))}</span></span>
         <h3>${esc(j.title)}</h3>
         <p class="sum">${esc(j.summary)}</p>
         ${chips(j)}
@@ -123,15 +127,16 @@
     if (!j) return;
     const L = t();
     openId = id;
-    const body = j.description.map((s) => `<h3>${esc(s.h)}</h3>` +
+    const J = inLang(j);
+    const body = J.description.map((s) => `<h3>${esc(s.h)}</h3>` +
       (s.p || []).map((p) => `<p>${esc(p)}</p>`).join("") +
       (s.list ? `<ul>${s.list.map((li) => `<li>${esc(li)}</li>`).join("")}</ul>` : "")).join("");
     els.panel.innerHTML = `
-      <div class="panel-top"><span class="cat">${esc(j.category)}</span><button class="close" type="button" data-close>${esc(L.close)} <span aria-hidden="true">✕</span></button></div>
-      <h2 id="job-title">${esc(j.title)}</h2>
+      <div class="panel-top"><span class="cat">${esc(tr(L.cats, J.category))}</span><button class="close" type="button" data-close>${esc(L.close)} <span aria-hidden="true">✕</span></button></div>
+      <h2 id="job-title">${esc(J.title)}</h2>
       ${chips(j)}
       <div class="facts">
-        ${[[L.pay, j.salaryText], [L.exp, j.experienceYears], [L.industry, j.industry], [L.benefits, (j.benefits || []).join(", ")]].filter(([, v]) => v).map(([k, v]) => `<div class="fact"><b>${esc(k)}</b>${esc(v)}</div>`).join("")}
+        ${[[L.pay, J.salaryText], [L.exp, J.experienceYears], [L.industry, J.industry], [L.benefits, (J.benefits || []).join(", ")]].filter(([, v]) => v).map(([k, v]) => `<div class="fact"><b>${esc(k)}</b>${esc(v)}</div>`).join("")}
       </div>
       <a class="btn btn-primary apply-btn" href="#apply-box" data-jump>${esc(L.apply)} <span aria-hidden="true">↓</span></a>
       ${body}
