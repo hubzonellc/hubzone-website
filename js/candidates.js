@@ -96,6 +96,12 @@
     root = document.getElementById("top-candidates");
     if (!root) return;
     list = window.HZ_CANDIDATES || [];
+    // Only show on the live site once there is at least one real (non-sample) candidate.
+    // Example cards show only on a local preview (localhost).
+    const preview = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+    if (!preview) list = list.filter((c) => !c.sample);
+    if (!list.length) return;
+    root.hidden = false;
     root.addEventListener("click", (e) => {
       const b = e.target.closest(".tc-req"); if (b) return openForm(b.dataset.id);
       if (e.target.closest("[data-cancel]")) { openFor = null; e.target.closest(".tc-form-slot").innerHTML = ""; }
