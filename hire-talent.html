@@ -19,6 +19,9 @@
 <link rel="stylesheet" href="css/styles.css">
 <script src="js/i18n.js" defer></script>
 <script src="js/main.js" defer></script>
+<script src="data/candidates.js" defer></script>
+<script src="js/candidates.js" defer></script>
+<link rel="stylesheet" href="css/candidates.css">
 </head>
 <body>
 <a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to content</a>
@@ -110,6 +113,24 @@
     </aside>
   </div>
 </section>
+
+<!-- Top Candidates (2026-11-29). Content comes from data/candidates.js. -->
+<section class="section section-mist" id="top-candidates" aria-labelledby="tc-title">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow tc-eyebrow">Ready now</span>
+      <h2 class="tc-title" id="tc-title">Top candidates available</h2>
+      <p class="tc-lede"></p>
+      <p class="tc-sample" hidden></p>
+    </div>
+    <div class="tc-grid"></div>
+  </div>
+</section>
+<form name="candidate-intro" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input type="hidden" name="form-name" value="candidate-intro">
+  <input name="bot-field"><input name="candidate_id"><input name="candidate_role"><input name="language"><input name="name"><input name="company"><input name="email"><input name="phone"><textarea name="notes"></textarea>
+</form>
+
 
 <section class="section section-mist">
   <div class="wrap">
