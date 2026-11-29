@@ -17,6 +17,17 @@
       applyT: "Apply for this job", applyNow: "Apply now", sendInfo: "Send us your info",
       applyNote: "You will apply on our secure application page. Upload your resume or use LinkedIn or Indeed. A Hub Zone recruiter reaches out within 1 business day.",
       applySoon: "Online applications for this job open soon. Send us your info, or call or text (843) 267-5538.",
+      apply: "Apply",
+      step1: "Step 1: Choose how to apply", step2: "Step 2: Talk with a recruiter",
+      optA: "Quick apply", optAsub: "No resume needed. 30 seconds.",
+      optB: "Apply with your resume", optBsub: "Upload it securely, or use LinkedIn.", optBsoon: "Resume upload for this job opens soon. Use quick apply for now.",
+      fName: "Full name", fEmail: "Email", fPhone: "Phone", fTime: "Best time to call (optional)",
+      fConsent: "I agree that Hub Zone can contact me about this and similar jobs.",
+      send: "Send my application", sending: "Sending…",
+      err: "Something went wrong. Please call or text (843) 267-5538, or try again.",
+      done: "Got it! Your application for this job is in.",
+      bookT: "Pick a time to talk", bookP: "Choose a time that works for you and a Hub Zone recruiter will call you.", bookBtn: "Book a call",
+      callT: "We'll call you", callP: "A Hub Zone recruiter will call or email you within 1 business day. Need us sooner? Call or text (843) 267-5538, every day 7:00 AM – 9:00 PM.",
       jobType: { "Full-time": "Full-time", "Part-time": "Part-time", "Contract": "Contract" },
       work: { "On-site": "On-site", "Hybrid": "Hybrid", "Remote": "Remote" }
     },
@@ -30,6 +41,17 @@
       applyT: "Solicite este empleo", applyNow: "Solicitar ahora", sendInfo: "Envíenos sus datos",
       applyNote: "Solicitará en nuestra página segura. Suba su currículum o use LinkedIn o Indeed. Un reclutador de Hub Zone le contacta en 1 día laborable.",
       applySoon: "Las solicitudes en línea para este empleo abren pronto. Envíenos sus datos, o llame o envíe texto al (843) 267-5538.",
+      apply: "Solicitar",
+      step1: "Paso 1: Elija cómo solicitar", step2: "Paso 2: Hable con un reclutador",
+      optA: "Solicitud rápida", optAsub: "No necesita currículum. 30 segundos.",
+      optB: "Solicitar con su currículum", optBsub: "Súbalo de forma segura, o use LinkedIn.", optBsoon: "La subida de currículum para este empleo abre pronto. Use la solicitud rápida por ahora.",
+      fName: "Nombre completo", fEmail: "Correo electrónico", fPhone: "Teléfono", fTime: "Mejor hora para llamarle (opcional)",
+      fConsent: "Acepto que Hub Zone me contacte sobre este y otros empleos similares.",
+      send: "Enviar mi solicitud", sending: "Enviando…",
+      err: "Algo salió mal. Llame o envíe texto al (843) 267-5538, o intente de nuevo.",
+      done: "¡Listo! Recibimos su solicitud para este empleo.",
+      bookT: "Escoja una hora para hablar", bookP: "Escoja la hora que le convenga y un reclutador de Hub Zone le llamará.", bookBtn: "Reservar llamada",
+      callT: "Le llamaremos", callP: "Un reclutador de Hub Zone le llamará o escribirá en 1 día laborable. ¿Lo necesita antes? Llame o envíe texto al (843) 267-5538, todos los días de 7:00 AM a 9:00 PM.",
       jobType: { "Full-time": "Tiempo completo", "Part-time": "Medio tiempo", "Contract": "Contrato" },
       work: { "On-site": "Presencial", "Hybrid": "Híbrido", "Remote": "Remoto" }
     }
@@ -111,13 +133,9 @@
       <div class="facts">
         ${[[L.pay, j.salaryText], [L.exp, j.experienceYears], [L.industry, j.industry], [L.benefits, (j.benefits || []).join(", ")]].filter(([, v]) => v).map(([k, v]) => `<div class="fact"><b>${esc(k)}</b>${esc(v)}</div>`).join("")}
       </div>
-      ${applyButton(j, L)}
+      <a class="btn btn-primary apply-btn" href="#apply-box" data-jump>${esc(L.apply)} <span aria-hidden="true">↓</span></a>
       ${body}
-      <div class="apply">
-        <h3>${esc(L.applyT)}</h3>
-        <p class="note">${esc(j.applyUrl ? L.applyNote : L.applySoon)}</p>
-        ${applyButton(j, L)}
-      </div>`;
+      ${applyBox(j, L)}`;
     if (els.drawer.hidden) {
       els.drawer.hidden = false;
       document.body.style.overflow = "hidden";
@@ -127,13 +145,72 @@
     if (push) history.replaceState(null, "", "#" + j.id);
   }
 
-  // Apply = the job's secure PCR application page (resume, LinkedIn or Indeed go straight into PCR).
-  // No apply link yet → send them to the general "send us your info" form.
-  function applyButton(j, L) {
-    if (j.applyUrl) {
-      return `<a class="btn btn-primary apply-btn" href="${esc(j.applyUrl)}" target="_blank" rel="noopener">${esc(L.applyNow)} <span aria-hidden="true">↗</span></a>`;
+  // Pedro's booking page (Google Calendar appointment schedule). Empty = show "we'll call you" instead.
+  const BOOKING_URL = "";
+
+  // Apply flow (Pedro, 2026-11-29):
+  // Step 1: quick apply (short form, no resume → Netlify form "quick-apply" → email to Pedro)
+  //         OR resume (the job's secure PCR page; resume/LinkedIn go straight into PCR).
+  // Step 2: talk with a recruiter (book a call, or we call you within 1 business day).
+  function applyBox(j, L) {
+    const resume = j.applyUrl
+      ? `<a class="apply-opt" href="${esc(j.applyUrl)}" target="_blank" rel="noopener"><b>${esc(L.optB)} <span aria-hidden="true">↗</span></b><span>${esc(L.optBsub)}</span></a>`
+      : `<div class="apply-opt is-off"><b>${esc(L.optB)}</b><span>${esc(L.optBsoon)}</span></div>`;
+    return `
+      <div class="apply" id="apply-box">
+        <h3>${esc(L.applyT)}</h3>
+        <p class="apply-step">${esc(L.step1)}</p>
+        <div class="apply-opts">
+          <button class="apply-opt is-main" type="button" data-quick aria-expanded="false" aria-controls="quick-form"><b>${esc(L.optA)}</b><span>${esc(L.optAsub)}</span></button>
+          ${resume}
+        </div>
+        <form class="quick-form" id="quick-form" name="quick-apply" hidden novalidate>
+          <input type="hidden" name="form-name" value="quick-apply">
+          <input type="hidden" name="job_id" value="${esc(j.id)}">
+          <input type="hidden" name="job_title" value="${esc(j.title + " (" + j.city + ", " + j.region + ")")}">
+          <input type="hidden" name="language" value="${lang()}">
+          <p class="hidden-field"><label>Don't fill this out: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+          <label>${esc(L.fName)}<input name="name" type="text" autocomplete="name" required></label>
+          <div class="row">
+            <label>${esc(L.fPhone)}<input name="phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
+            <label>${esc(L.fEmail)}<input name="email" type="email" autocomplete="email" inputmode="email" required></label>
+          </div>
+          <label>${esc(L.fTime)}<input name="best_time" type="text"></label>
+          <label class="consent"><input name="consent" type="checkbox" value="yes" required> <span>${esc(L.fConsent)}</span></label>
+          <p class="form-err" role="alert" hidden>${esc(L.err)}</p>
+          <button class="btn btn-primary" type="submit">${esc(L.send)}</button>
+        </form>
+        <div class="apply-step2">
+          <p class="apply-step">${esc(L.step2)}</p>
+          ${talkBlock(L)}
+        </div>
+      </div>`;
+  }
+
+  function talkBlock(L) {
+    return BOOKING_URL
+      ? `<p class="note">${esc(L.bookP)}</p><a class="btn btn-ghost apply-btn" href="${esc(BOOKING_URL)}" target="_blank" rel="noopener">${esc(L.bookBtn)} <span aria-hidden="true">↗</span></a>`
+      : `<p class="note">${esc(L.callP)}</p>`;
+  }
+
+  async function sendQuick(form) {
+    const L = t();
+    const err = $(".form-err", form);
+    err.hidden = true;
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    const btn = $("button[type=submit]", form);
+    btn.disabled = true; btn.textContent = L.sending;
+    try {
+      const res = await fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(new FormData(form)).toString() });
+      if (!res.ok) throw new Error(res.status);
+      const box = form.closest(".apply");
+      box.innerHTML = `<div class="apply-done">${esc(L.done)}</div>
+        <p class="apply-step">${esc(L.step2)}</p>
+        <h3>${esc(BOOKING_URL ? L.bookT : L.callT)}</h3>${talkBlock(L)}`;
+      box.scrollIntoView({ behavior: "smooth", block: "start" });
+    } catch (e) {
+      err.hidden = false; btn.disabled = false; btn.textContent = L.send;
     }
-    return `<a class="btn btn-ghost apply-btn" href="#send-info" data-close>${esc(L.sendInfo)}</a>`;
   }
 
   function close() {
@@ -153,7 +230,18 @@
     ["input", "change"].forEach((ev) => [els.q, els.cat, els.loc].forEach((el) => el.addEventListener(ev, render)));
     els.clear.addEventListener("click", () => { els.q.value = ""; els.cat.value = ""; els.loc.value = ""; render(); els.q.focus(); });
     els.grid.addEventListener("click", (e) => { const c = e.target.closest(".job-card"); if (c) open(c.dataset.id); });
-    els.drawer.addEventListener("click", (e) => { if (e.target.closest("[data-close]") || e.target.matches(".scrim")) close(); });
+    els.drawer.addEventListener("click", (e) => {
+      if (e.target.closest("[data-close]") || e.target.matches(".scrim")) return close();
+      const jump = e.target.closest("[data-jump]");
+      if (jump) { e.preventDefault(); $("#apply-box", els.panel).scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+      const quick = e.target.closest("[data-quick]");
+      if (quick) {
+        const f = $("#quick-form", els.panel);
+        f.hidden = !f.hidden; quick.setAttribute("aria-expanded", String(!f.hidden));
+        if (!f.hidden) $("input[name=name]", f).focus();
+      }
+    });
+    els.drawer.addEventListener("submit", (e) => { if (e.target.matches(".quick-form")) { e.preventDefault(); sendQuick(e.target); } });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !els.drawer.hidden) close(); });
     // Re-draw UI text when the EN/ES switch changes <html lang>.
     new MutationObserver(() => { fillFilters(); render(); if (openId) open(openId, false); })

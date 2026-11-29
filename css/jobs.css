@@ -73,3 +73,23 @@
 .apply .apply-btn { margin: 6px 0 0; }
 .panel .btn-ghost.apply-btn { border: 2px solid var(--navy); }
 .resume-note { background: var(--accent-soft); color: var(--navy); border-radius: var(--radius-sm); padding: 12px 14px; margin: 4px 0 14px; line-height: 1.5; }
+
+/* Apply flow v2 (2026-11-29): step 1 = quick apply or resume, step 2 = talk with a recruiter */
+.apply .apply-step { font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-strong); margin: 4px 0 10px; }
+.apply-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 560px) { .apply-opts { grid-template-columns: 1fr; } }
+.apply-opt { display: grid; gap: 4px; text-align: left; font: inherit; color: var(--navy); background: #fff; border: 2px solid var(--line); border-radius: var(--radius-sm); padding: 14px 16px; cursor: pointer; text-decoration: none; transition: border-color .15s ease, box-shadow .15s ease; }
+.apply-opt b { font-size: 1.02rem; }
+.apply-opt span { color: var(--muted); font-size: var(--step--1); line-height: 1.4; }
+.apply-opt:hover, .apply-opt:focus-visible { border-color: var(--accent); box-shadow: var(--shadow); outline: none; }
+.apply-opt.is-main { border-color: var(--navy); }
+.apply-opt[aria-expanded="true"] { background: var(--accent-soft); }
+.apply-opt.is-off { cursor: default; opacity: .7; }
+.apply-opt.is-off:hover { border-color: var(--line); box-shadow: none; }
+.quick-form { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+.quick-form[hidden] { display: none; }
+.quick-form .consent { margin: 4px 0 14px; }
+.form-err { color: #b42318; font-weight: 600; margin: 0 0 10px; }
+.apply-step2 { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); }
+.apply-step2 .note, .apply .note { margin-bottom: 4px; }
+.apply-done + .apply-step { margin-top: 18px; }

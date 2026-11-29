@@ -70,6 +70,11 @@
   <div class="jobs-meta"><span id="jobs-count">Loading jobs…</span><a href="#send-info" data-i18n="jobs.nofit">Don’t see your job? Send us your info ↓</a></div>
   <div class="jobs-grid" id="jobs-grid"></div>
 </section>
+<!-- Quick apply (no resume). Hidden copy so Netlify detects the form; the visible one is built in js/jobs.js. -->
+<form name="quick-apply" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input type="hidden" name="form-name" value="quick-apply">
+  <input name="bot-field"><input name="job_id"><input name="job_title"><input name="name"><input name="email"><input name="phone"><input name="best_time"><input name="language"><input name="consent">
+</form>
 <div class="job-drawer" id="jobs-drawer" hidden role="dialog" aria-modal="true" aria-labelledby="job-title">
   <button class="scrim" type="button" aria-label="Close"></button>
   <div class="panel" id="jobs-panel"></div>
