@@ -198,13 +198,29 @@ window.HZ_JOBS = [
     city: "Carolina", region: "PR",
     workType: "Full-time", workplace: "",
     salaryText: "Competitive",
-    experienceYears: "",
+    experienceYears: "4–7+ years",
     benefits: [],
     postedAt: "2026-08-10",
-    industry: "",
-    summary: "Senior accounting role in Carolina, PR. Full description coming soon.",
+    industry: "Aviation (aircraft parts + MRO)",
+    summary: "Lead core accounting for an aviation company: GAAP reporting, month-end close, inventory and job-cost accounting.",
     description: [
-      { h: "About this role", p: ["Full description coming soon. Apply below, or call or text (843) 267-5538 to hear more about this role."] }
+      { h: "The role", p: ["Lead core accounting operations for an aviation organization specializing in aircraft components and maintenance, repair and overhaul (MRO). You'll partner with the Controller and operations leads, own complex general ledger work, inventory valuation and job-cost analysis, and mentor junior accounting staff."] },
+      { h: "Responsibilities", list: [
+        "Prepare, review and approve complex journal entries and full-cycle balance sheet reconciliations (cash, AR, AP, inventory, WIP, accruals)",
+        "Lead monthly, quarterly and annual close; prepare financial statements and management reports",
+        "Oversee aviation inventory accounting: valuation, core exchanges, overhead allocations and write-downs",
+        "Track and analyze MRO work-order costs (labor, materials, repairs) to measure job margins",
+        "Run variance analyses, resolve physical-to-book inventory gaps, and lead cycle counts and physical inventory audits",
+        "Keep GAAP compliance, support external audits, and help the Controller with budgeting, forecasting and process improvements",
+        "Mentor and review the work of Staff Accountants"
+      ]},
+      { h: "Qualifications", list: [
+        "Bachelor's in Accounting or Finance; CPA or CMA (or in progress) preferred",
+        "4–7+ years of progressive accounting experience, ideally in aviation, MRO, manufacturing or inventory-heavy industries",
+        "Strong GAAP, cost accounting, inventory valuation and month-end close skills",
+        "Advanced Excel and ERP accounting systems",
+        "Strong analytical skills; works well with operations and leadership"
+      ]}
     ]
   },
   {
