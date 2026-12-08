@@ -11,6 +11,7 @@
       count: (n) => n === 1 ? "1 open job" : `${n} open jobs`,
       allCat: "All job types", allLoc: "All locations", allWork: "Any work style",
       clear: "Clear filters", view: "View job", notPublic: "Not public yet",
+      more: (n) => n === 1 ? "Scroll for 1 more job" : `Scroll for ${n} more jobs`,
       empty: "No jobs match that search.", emptyTry: "Clear the filters, or", emptySend: "send us your info",
       today: "Posted today", day: "Posted 1 day ago", days: (n) => `Posted ${n} days ago`, months: (n) => n === 1 ? "Posted 1 month ago" : `Posted ${n} months ago`,
       close: "Close", pay: "Pay", exp: "Experience", industry: "Industry", benefits: "Benefits",
@@ -36,6 +37,7 @@
       count: (n) => n === 1 ? "1 empleo abierto" : `${n} empleos abiertos`,
       allCat: "Todos los tipos", allLoc: "Todas las ubicaciones", allWork: "Cualquier modalidad",
       clear: "Borrar filtros", view: "Ver empleo", notPublic: "Aún no público",
+      more: (n) => n === 1 ? "Deslice para ver 1 empleo más" : `Deslice para ver ${n} empleos más`,
       empty: "Ningún empleo coincide con esa búsqueda.", emptyTry: "Borre los filtros, o", emptySend: "envíenos sus datos",
       today: "Publicado hoy", day: "Publicado hace 1 día", days: (n) => `Publicado hace ${n} días`, months: (n) => n === 1 ? "Publicado hace 1 mes" : `Publicado hace ${n} meses`,
       close: "Cerrar", pay: "Salario", exp: "Experiencia", industry: "Industria", benefits: "Beneficios",
@@ -102,7 +104,7 @@
     return `<span class="chips"><span class="chip">${esc(j.city)}, ${esc(j.region)}</span><span class="chip">${esc(tr(L.jobType, j.workType))}</span>${j.workplace ? `<span class="chip plain">${esc(tr(L.work, j.workplace))}</span>` : ""}</span>`;
   }
 
-  function render() {
+  function render(keepScroll) {
     const L = t();
     const q = els.q.value.trim().toLowerCase();
     const cat = els.cat.value, loc = els.loc.value;
@@ -120,6 +122,22 @@
         <span class="foot"><span>${esc(ago(j.postedAt))}</span><span class="go">${esc(L.view)} <span aria-hidden="true">→</span></span></span>
       </button>`).join("")
       : `<div class="jobs-empty"><p><strong>${esc(L.empty)}</strong></p><p>${esc(L.emptyTry)} <a href="#send-info">${esc(L.emptySend)}</a>.</p></div>`;
+    if (!keepScroll) els.grid.scrollTop = 0;
+    updateMore();
+  }
+
+  // Scrolling list: show the fade + "Scroll for N more jobs" only while jobs are hidden below.
+  function updateMore() {
+    if (!els.more) return;
+    const g = els.grid;
+    const left = g.scrollHeight - g.scrollTop - g.clientHeight;
+    const hasMore = left > 8;
+    if (els.scroll) els.scroll.classList.toggle("has-more", hasMore);
+    if (!hasMore) { els.more.hidden = true; return; }
+    const bottom = g.getBoundingClientRect().bottom;
+    const below = [...g.querySelectorAll(".job-card")].filter((c) => c.getBoundingClientRect().top >= bottom - 40).length;
+    els.more.innerHTML = `${esc(t().more(Math.max(1, below)))} <span class="arr" aria-hidden="true">↓</span>`;
+    els.more.hidden = false;
   }
 
   function open(id, push = true) {
@@ -228,11 +246,16 @@
   }
 
   document.addEventListener("DOMContentLoaded", async () => {
-    ["q", "cat", "loc", "grid", "count", "drawer", "panel", "clear"].forEach((k) => (els[k] = document.getElementById("jobs-" + k)));
+    ["q", "cat", "loc", "grid", "count", "drawer", "panel", "clear", "scroll", "more"].forEach((k) => (els[k] = document.getElementById("jobs-" + k)));
     if (!els.grid) return;
     jobs = await loadJobs();
     fillFilters();
-    ["input", "change"].forEach((ev) => [els.q, els.cat, els.loc].forEach((el) => el.addEventListener(ev, render)));
+    ["input", "change"].forEach((ev) => [els.q, els.cat, els.loc].forEach((el) => el.addEventListener(ev, () => render())));
+    let raf = 0;
+    const onMove = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(updateMore); };
+    els.grid.addEventListener("scroll", onMove, { passive: true });
+    window.addEventListener("resize", onMove);
+    if (els.more) els.more.addEventListener("click", () => els.grid.scrollBy({ top: Math.round(els.grid.clientHeight * 0.8), behavior: "smooth" }));
     els.clear.addEventListener("click", () => { els.q.value = ""; els.cat.value = ""; els.loc.value = ""; render(); els.q.focus(); });
     els.grid.addEventListener("click", (e) => { const c = e.target.closest(".job-card"); if (c) open(c.dataset.id); });
     els.drawer.addEventListener("click", (e) => {
@@ -249,7 +272,7 @@
     els.drawer.addEventListener("submit", (e) => { if (e.target.matches(".quick-form")) { e.preventDefault(); sendQuick(e.target); } });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !els.drawer.hidden) close(); });
     // Re-draw UI text when the EN/ES switch changes <html lang>.
-    new MutationObserver(() => { fillFilters(); render(); if (openId) open(openId, false); })
+    new MutationObserver(() => { fillFilters(); render(true); if (openId) open(openId, false); })
       .observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
     render();
     if (location.hash && location.hash.startsWith("#HZ-")) open(location.hash.slice(1), false);

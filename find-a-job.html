@@ -69,7 +69,10 @@
 </section>
 <section class="wrap" style="padding-bottom:56px">
   <div class="jobs-meta"><span id="jobs-count">Loading jobs…</span><a href="#send-info" data-i18n="jobs.nofit">Don’t see your job? Send us your info ↓</a></div>
-  <div class="jobs-grid" id="jobs-grid"></div>
+  <div class="jobs-scroll" id="jobs-scroll">
+    <div class="jobs-grid" id="jobs-grid" role="region" aria-label="Open jobs" data-i18n-attr="aria-label:jobs.list.label"></div>
+  </div>
+  <button class="jobs-more" id="jobs-more" type="button" hidden></button>
 </section>
 <!-- Quick apply (no resume). Hidden copy so Netlify detects the form; the visible one is built in js/jobs.js. -->
 <form name="quick-apply" data-netlify="true" netlify-honeypot="bot-field" hidden>

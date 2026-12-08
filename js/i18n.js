@@ -215,6 +215,7 @@ window.HZ_ES = {
   "title.thanks": "Gracias | Hub Zone Staffing",
   "jobs.search.label": "Buscar empleos",
   "jobs.search.ph": "Busque por puesto o palabra clave",
+  "jobs.list.label": "Empleos abiertos",
   "jobs.nofit": "¿No ve su empleo? Envíenos sus datos ↓",
   "jobs.send.t": "¿No ve su empleo? Envíenos sus datos.",
   "jobs.send.p": "Cinco datos rápidos. Un reclutador real lee cada solicitud y le contacta en 1 día laborable.",
