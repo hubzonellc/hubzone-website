@@ -5,7 +5,9 @@
    Public fields only: client names, fees, guarantees, bill/pay rates, internal
    salary ranges and notes NEVER go here. Industry is OK to show.
    Pay shown only where Pedro's own job description states it.
-   applyUrl = the job's secure PCR apply page; resumes go straight into PCR. */
+   applyUrl = the job's secure PCR apply page; resumes go straight into PCR.
+   status: "open" = shown on the site; anything else (e.g. "hold") = kept here but hidden.
+   2026-12-08: HZ-1008 to HZ-1013 added from PCR (Pedro's new jobs). */
 window.HZ_JOBS = [
   {
     id: "HZ-1001", status: "open",
@@ -192,7 +194,7 @@ window.HZ_JOBS = [
     ]
   },
   {
-    id: "HZ-1006", status: "open",
+    id: "HZ-1006", status: "replaced",  // hidden 2026-12-08: Pedro re-made this job in PCR with a real description -> HZ-1013. The old PCR record still has no description.
     applyUrl: "", // PCR apply link (Preview link without &src=PREVIEW)
     title: "Senior Accountant",
     category: "Accounting & Finance",
@@ -253,6 +255,249 @@ window.HZ_JOBS = [
         "Strong GAAP knowledge; familiar with SOX",
         "QuickBooks, Xero, Sage, PeopleSoft or similar (Paylocity a plus)",
         "Accurate data entry; 10-key and double-entry bookkeeping"
+      ]}
+    ]
+  },
+  {
+    id: "HZ-1008", status: "open",
+    applyUrl: "https://www2.pcrecruiter.net/pcrbin/jobboard.aspx?b=3DKIGFYW7NNCQJ5EL2EPREWMG4AXVL7U67LLR223LUEDV6EW46K26LIUUNK3HHXSMKRZ72Q7HOOJ77RDAOGQS&action=detail",
+    title: "Accountant & Auditor",
+    category: "Accounting & Finance",
+    city: "San Juan", region: "PR",
+    workType: "Full-time", workplace: "",
+    salaryText: "Competitive",
+    experienceYears: "4+ years",
+    benefits: [],
+    postedAt: "2026-12-01",
+    industry: "Consulting",
+    summary: "Keep project accounting accurate: reconciliations, journal entries, month-end close and audit support.",
+    description: [
+      { h: "The role", p: ["Monitor the progress of projects, investigate variances, approve expenses, and make sure project billings go out to customers and payments are collected."] },
+      { h: "Responsibilities", list: [
+        "Apply company accounting policies and U.S. GAAP in daily work",
+        "Prepare and maintain accurate accounting records, schedules and reconciliations",
+        "Reconcile monthly balance sheet accounts with complete supporting documents",
+        "Record journal entries and keep the general ledger accurate, including accruals and expense allocations",
+        "Help with rollforward schedules (fixed assets, leases, prepaids, accruals)",
+        "Support calculations for leases, rents, royalties and allowances with senior staff",
+        "Work with Operations during month-end close",
+        "Help with monthly, quarterly and year-end close",
+        "Prepare financial analyses and ad hoc reports for management",
+        "Support internal and external audits",
+        "Suggest process improvements for efficiency and accuracy"
+      ]},
+      { h: "Qualifications", list: [
+        "Bachelor's degree in Accounting (required)",
+        "At least 4 years of progressive accounting experience",
+        "Solid understanding of U.S. GAAP",
+        "Microsoft Office (Excel required; Word and PowerPoint preferred)",
+        "ERP / accounting system experience (SAP preferred)",
+        "Strong analytical, organizational and problem-solving skills",
+        "Excellent reporting and reconciliation skills with high attention to detail",
+        "Manages multiple priorities and meets deadlines",
+        "Strong written and verbal communication; works well across departments"
+      ]}
+    ]
+  },
+  {
+    id: "HZ-1009", status: "open",  // PCR says Full-Time; Pedro's description says remote, flexible, hourly. Shown as Contract + Remote.
+    applyUrl: "https://www2.pcrecruiter.net/pcrbin/jobboard.aspx?b=4RCC6K3GO7TBRK6YMYGAZKWAHPATNYZU7NNHQJ3XNVWBFWSRRNAA2NWTZIPYOTRVARVQGEUPBPYJGEXLFPSYK&action=detail",
+    title: "Auditor and Accounting Staff",
+    category: "Accounting & Finance",
+    city: "San Juan", region: "PR",
+    workType: "Contract", workplace: "Remote",
+    salaryText: "Competitive hourly rate",
+    experienceYears: "Audit experience required",
+    benefits: [],
+    postedAt: "2026-12-05",
+    industry: "AI technology",
+    summary: "Remote, flexible role: use your audit expertise to write and review audit challenges that train AI models.",
+    description: [
+      { h: "The role", p: ["Our client, a Y Combinator-backed AI startup, is looking for audit and accounting experts to create and refine auditing challenges for training AI models. You will design and evaluate audit scenarios that test how well the AI applies auditing principles to real-world financial statement audits, internal controls and compliance work."] },
+      { h: "Why apply", list: [
+        "Competitive hourly pay for specialized audit expertise",
+        "Work with a startup shaping the future of audit technology",
+        "Remote and flexible: work on your own schedule"
+      ]},
+      { h: "Responsibilities", list: [
+        "Write audit questions and case studies on audit planning, risk assessment, internal controls testing, substantive procedures, evidence, documentation, fraud detection and more",
+        "Evaluate AI answers and give detailed feedback on accuracy and auditing standards",
+        "Work with audit and technical experts to tune difficulty and quality"
+      ]},
+      { h: "Required", list: [
+        "Bachelor's degree in Accounting, Finance or a related field",
+        "Proven experience as an auditor or in audit operations; solid knowledge of GAAS and internal control frameworks",
+        "Excellent analytical, writing and communication skills, with a keen eye for detail"
+      ]},
+      { h: "Preferred", list: [
+        "Several years across different audit types (financial statement, internal, compliance, operational)",
+        "Experience in audit training, professional standards or audit technology",
+        "CPA, CIA or a master's in accounting is a plus",
+        "Familiarity with AI or technology-driven audit tools is a plus"
+      ]}
+    ]
+  },
+  {
+    id: "HZ-1010", status: "open",  // PCR has State = SOUTH CAROLINA, but Caguas is in Puerto Rico. Shown as PR.
+    applyUrl: "https://www2.pcrecruiter.net/pcrbin/jobboard.aspx?b=AV4QKXGNTGBUDSIDUFRACXYKLB3BATTNLFATH2OSOQDMKVPHLBXOG3HU4FZOKGBKBTYXTORL3PVJSLDXI7U2W&action=detail",
+    title: "Budget Senior Financial Analyst",
+    category: "Accounting & Finance",
+    city: "Caguas", region: "PR",
+    workType: "Full-time", workplace: "",
+    salaryText: "Competitive",
+    experienceYears: "0–2 years (energy or budgeting experience a plus)",
+    benefits: [],
+    postedAt: "2026-12-05",
+    industry: "Engineering projects",
+    summary: "Cost control for engineering projects: forecasting, variance tracking, invoices, contracts and reports for leadership.",
+    description: [
+      { h: "The role", p: ["Provide cost control support so projects stay financially accurate and accountable from start to finish: cost analysis, project coordination, forecasting, invoice tracking, contract management and reporting. You will also evaluate the financial impact of scope changes and trends, handle system approvals and deliver key metrics to leadership."] },
+      { h: "Responsibilities", list: [
+        "Provide cost control support across multiple engineering projects",
+        "Keep detailed financial records, including project coding and variance tracking",
+        "Explain the financial impact of scope changes, contract changes, cost trends, escalation, contingency and fees to project leaders",
+        "Set up projects in internal systems and track all invoices, including retainage and milestone payments",
+        "Check invoice rates against contract terms and financial policies",
+        "Track actuals, commitments and variances; reconcile differences and support financial closeout",
+        "Build monthly forecasts with Project Managers and flag risks and opportunities",
+        "Prepare metrics, dashboards and financial reports; support quarterly accruals and budget reviews",
+        "Help draft and manage contracts, work offers and change orders; keep documents audit-ready",
+        "Work with operations, finance and procurement teams",
+        "Handle ad hoc requests and special analyses",
+        "Help improve cost control processes, tools and reporting"
+      ]},
+      { h: "Requirements", list: [
+        "Bachelor's (BBA) in accounting, finance or data science",
+        "0–2 years of experience; energy and budgeting/planning experience preferred",
+        "Strong analytical skills and advanced Excel; Spotfire, Tableau or Power BI a plus",
+        "Strong people and communication skills"
+      ]}
+    ]
+  },
+  {
+    id: "HZ-1011", status: "open",
+    applyUrl: "https://www2.pcrecruiter.net/pcrbin/jobboard.aspx?b=2HQ2SKG53ULTCTNXGGTBK3YOFRHJYIUN2XW5GJO6MSRLLF5CNNHJEWFYWW3UWRIUD2C5KM5QGJ3MT5H23RWJO&action=detail",
+    title: "Finance Manager",
+    category: "Accounting & Finance",
+    city: "San Juan", region: "PR",
+    workType: "Full-time", workplace: "",
+    salaryText: "Competitive",
+    experienceYears: "10+ years",
+    benefits: [],
+    postedAt: "2026-12-01",
+    industry: "Food service (multinational)",
+    summary: "Report to the CFO and lead accounting, reporting, budgeting, compliance and controls for U.S. operations.",
+    description: [
+      { h: "The role", p: ["Reporting to the CFO, the Finance Manager oversees accounting, financial reporting, compliance and planning for the U.S. operations of a multinational company. You keep financial management accurate and on time, maintain strong internal controls, support strategic planning, and partner closely with Sales, Operations and Group Corporate Finance. Hands-on and detail-oriented, in a multi-entity environment."] },
+      { h: "Accounting and financial operations", list: [
+        "Lead the full accounting cycle: general ledger, AR, AP, reconciliations and cash management",
+        "Run accurate month-end and year-end close",
+        "Manage cash flow, weekly cash reporting and liquidity planning; follow up on collections and payables",
+        "Keep accounting accurate under US GAAP"
+      ]},
+      { h: "Reporting and analysis", list: [
+        "Prepare monthly, quarterly and annual financial statements",
+        "Produce monthly reporting packages for corporate consolidation",
+        "Run variance, trend and profitability analysis with clear insights for leadership",
+        "Build KPIs and financial dashboards"
+      ]},
+      { h: "Budgeting, forecasting and FP&A", list: [
+        "Lead the annual budget and re-forecasts",
+        "Align financial plans with Sales, Operations and Corporate Finance",
+        "Support scenario modeling, margin analysis and strategic evaluations"
+      ]},
+      { h: "Controls, compliance and risk", list: [
+        "Build and maintain strong internal controls",
+        "Ensure compliance with U.S. federal, state and local tax rules and corporate policies",
+        "Work with external tax advisors on quarterly estimates and annual filings",
+        "Manage insurance brokers and the annual insurance renewal",
+        "Lead local audits and compliance requirements"
+      ]},
+      { h: "Systems and process", list: [
+        "Own data integrity in the ERP",
+        "Improve AR, AP, cash flow and reporting workflows",
+        "Add automation and better reporting tools",
+        "Support system upgrades and standard finance processes"
+      ]},
+      { h: "Qualifications", list: [
+        "Bachelor's in Accounting or Finance; CPA or CMA highly preferred",
+        "10+ years in accounting, finance or controllership, ideally multi-entity or international",
+        "Strong US GAAP, month-end close and FP&A experience",
+        "ERP experience (SAP preferred) and advanced Excel / financial modeling",
+        "Has built internal controls and managed external audits or tax advisors",
+        "Strong analysis, business partnering and leadership presence",
+        "High attention to detail and a continuous improvement mindset"
+      ]}
+    ]
+  },
+  {
+    id: "HZ-1012", status: "open",  // PCR title says "AI trainee"; the description says AI Trainer (an experienced analyst). Shown as AI Trainer.
+    applyUrl: "https://www2.pcrecruiter.net/pcrbin/jobboard.aspx?b=KVC4S3BR6WJ53JJTDWHFCQ3GFBVLYJTJOVU3PBI2YD5AT42ME2FTSCYPUARUB7T4XNWONMQHF7UXID67G54RA&action=detail",
+    title: "FP&A Analyst – AI Trainer",
+    category: "Accounting & Finance",
+    city: "Miramar", region: "PR",
+    workType: "Contract", workplace: "Remote",
+    salaryText: "$40–50 per hour (bonus rates on some projects)",
+    experienceYears: "Senior FP&A experience",
+    benefits: [],
+    postedAt: "2026-12-05",
+    industry: "AI technology",
+    summary: "Remote, flexible contract: use your FP&A expertise to test and improve AI chatbot answers. $40–50/hour.",
+    description: [
+      { h: "The role", p: ["We are looking for an experienced Senior FP&A Analyst to help train AI models. You will evaluate AI chatbot answers, check their reasoning and logic, and solve complex finance problems to improve model quality. Expert-level financial reasoning is a must."] },
+      { h: "Why contract with us", list: [
+        "Choose which projects you work on, and when",
+        "Work on your own schedule, from home, on your own computer",
+        "Paid hourly: $40–50 USD per hour, with bonus rates on some projects"
+      ]},
+      { h: "Responsibilities", list: [
+        "Give AI chatbots varied, complex finance problems",
+        "Evaluate AI answers for accuracy, reasoning quality and performance"
+      ]},
+      { h: "Qualifications", list: [
+        "Bachelor's degree required; a completed or in-progress master's preferred (financial accounting, investment banking, wealth management, insurance planning and related fields)",
+        "Fluent English (native or bilingual)",
+        "Strong attention to detail",
+        "Strong in accounting, financial analysis, financial modeling and data analysis",
+        "A master's, CPA or AI certification is a plus but not required"
+      ]}
+    ]
+  },
+  {
+    id: "HZ-1013", status: "open",  // Pedro's fixed Senior Accountant (replaces HZ-1006). PCR says Little River, SC (its default); Carlos confirmed 2026-12-08 it is Carolina, PR.
+    applyUrl: "https://www2.pcrecruiter.net/pcrbin/jobboard.aspx?b=FY7YRCIDMISKXZCSR76SEUMHZG2CPVMTHRWO2GUNNJRWZT6I4SVPSQWA34C643PRT6UC5Q3EG3ATQ26K6QCBA&action=detail",
+    title: "Senior Accountant",
+    category: "Accounting & Finance",
+    city: "Carolina", region: "PR",
+    workType: "Full-time", workplace: "",
+    salaryText: "From $75,000 a year",
+    experienceYears: "3+ years",
+    benefits: ["Health, dental and vision insurance", "401(k) with matching", "Life insurance", "Paid time off and sick time", "Profit sharing", "Flexible spending account", "Employee assistance program"],
+    postedAt: "2026-12-05",
+    industry: "Insurance (MGA)",
+    summary: "Own core accounting for a growing insurance group with multiple entities: close, reconciliations, trust accounts and audit support.",
+    description: [
+      { h: "The role", p: ["Oversee core accounting for a growing organization with multiple entities, including a managing general agency (MGA) and real estate holdings. Keep records accurate for every legal entity, run month-end and year-end close, support general ledger updates, reconcile premiums, refunds and claims, and prepare audit documentation. You will also improve workflows and support budgeting, forecasting and cash flow."] },
+      { h: "Responsibilities", list: [
+        "Record journal entries, accruals and intercompany transactions across entities in several states",
+        "Manage month-end and year-end close, accurately and on time",
+        "Do detailed balance sheet reconciliations and analysis",
+        "Maintain schedules for prepaids, fixed assets, leases and other key accounts",
+        "Keep accurate records of trust account activity, including cash transfers",
+        "Document and improve workflows and reconciliation procedures",
+        "Prepare audit support schedules and help external auditors",
+        "Make sure credit card transactions are fully and accurately recorded in Sage Intacct",
+        "Support property management tasks: invoicing, lease changes, check deposits",
+        "Partner with AP, AR and revenue cycle teams",
+        "Support budgeting, forecasting and cash flow for MGA operations"
+      ]},
+      { h: "Qualifications", list: [
+        "Bachelor's degree in Accounting, Finance or a related field (CPA candidate)",
+        "3+ years of progressive accounting experience, ideally with an MGA, insurer, broker or insurance finance team",
+        "Strong understanding of GAAP/IFRS and insurance accounting",
+        "Accounting systems such as QuickBooks, Sage, Oracle or SAP; advanced Excel desired",
+        "High attention to detail; strong analytical and problem-solving skills",
+        "Self-motivated in a fast-growing environment"
       ]}
     ]
   }

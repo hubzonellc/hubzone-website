@@ -135,8 +135,10 @@
     if (els.scroll) els.scroll.classList.toggle("has-more", hasMore);
     if (!hasMore) { els.more.hidden = true; return; }
     const bottom = g.getBoundingClientRect().bottom;
-    const below = [...g.querySelectorAll(".job-card")].filter((c) => c.getBoundingClientRect().top >= bottom - 40).length;
-    els.more.innerHTML = `${esc(t().more(Math.max(1, below)))} <span class="arr" aria-hidden="true">↓</span>`;
+    // Jobs still mostly out of view (more than a third hidden below the bottom edge).
+    const below = [...g.querySelectorAll(".job-card")].filter((c) => { const r = c.getBoundingClientRect(); return r.bottom - bottom > r.height / 3; }).length;
+    if (!below) { els.more.hidden = true; return; }
+    els.more.innerHTML = `${esc(t().more(below))} <span class="arr" aria-hidden="true">↓</span>`;
     els.more.hidden = false;
   }
 
