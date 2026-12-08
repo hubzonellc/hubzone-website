@@ -4,28 +4,29 @@
    When a job is added or changed in jobs.js, update it here too. */
 window.HZ_JOBS_ES = {
   "HZ-1001": {
-    title: "Contralor(a) / Comptroller",
+    title: "Gerente de Contabilidad / Accounting Manager",
     salaryText: "Según experiencia",
     experienceYears: "5+ años",
     benefits: ["Plan médico", "401(k)", "Ayuda educativa"],
     industry: "Fondo de inversión (hedge fund)",
-    summary: "Dirija las operaciones financieras, los informes y los controles internos de un fondo de inversión en crecimiento.",
+    summary: "Dirija las operaciones de contabilidad, los informes financieros y los controles internos de un fondo de inversión en crecimiento.",
     description: [
-      { h: "La oportunidad", p: ["¿Es un líder financiero estratégico buscando un rol ejecutivo en un fondo de inversión? Como Contralor(a), supervisará las operaciones financieras, impulsará la planificación estratégica y mantendrá controles internos sólidos."] },
+      { h: "La oportunidad", p: ["¿Es un líder financiero estratégico buscando un rol ejecutivo en un fondo de inversión? Como Gerente de Contabilidad, supervisará las operaciones financieras, impulsará la planificación financiera estratégica y mantendrá controles internos sólidos."] },
       { h: "Requisitos", list: [
         "Bachillerato en contabilidad, finanzas o campo relacionado (maestría o CPA preferido)",
+        "Historial de excelencia académica y profesional",
         "Conocimiento avanzado de principios de contabilidad, contabilidad de fondos e informes financieros",
         "Fuertes destrezas de liderazgo y análisis; maneja operaciones complejas y riesgo",
         "Mucha atención al detalle en gobernanza, presupuesto e informes",
         "Trabaja de forma independiente, dirige equipos y cumple fechas límite críticas"
       ]},
       { h: "Responsabilidades", list: [
-        "Dirigir las operaciones y estados financieros diarios, mensuales y trimestrales",
-        "Liderar los informes financieros y la supervisión de la valoración del portafolio",
-        "Manejar la relación con auditores, asesores contributivos y reguladores",
+        "Dirigir las operaciones financieras diarias, mensuales y trimestrales, el libro mayor y los estados financieros",
+        "Liderar los informes financieros, la supervisión de la valoración del portafolio y las presentaciones al comité de valoración",
+        "Manejar la relación con auditores, asesores contributivos y reguladores para auditorías anuales sin contratiempos y cumplimiento total",
         "Manejar el flujo de efectivo, la tesorería y las proyecciones de liquidez",
         "Crear y mantener controles internos y marcos de cumplimiento",
-        "Trabajar con la gerencia en estrategia, presupuesto y proyecciones"
+        "Trabajar con la gerencia en estrategia, presupuesto, proyecciones y proyectos del departamento"
       ]},
       { h: "Sobre la empresa", p: ["Un fondo de inversión con más de 17 años manejando activos para clientes institucionales, individuos de alto patrimonio y family offices, con una cultura colaborativa centrada en el cliente."] }
     ]

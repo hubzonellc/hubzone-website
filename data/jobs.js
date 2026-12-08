@@ -10,7 +10,7 @@ window.HZ_JOBS = [
   {
     id: "HZ-1001", status: "open",
     applyUrl: "https://www2.pcrecruiter.net/pcrbin/jobboard.aspx?b=KDM3BR4V7KVJSGGUSGSQJC73Z4XF6F6J4TXFHJTPYRJSMTZLDNUCFCWWILLFNKTUXJYYDZ6EXY5J2GF6YCMGG&action=detail",
-    title: "Comptroller",
+    title: "Accounting Manager",  // renamed from Comptroller in PCR by Pedro (seen 2026-12-08)
     category: "Accounting & Finance",
     city: "San Juan", region: "PR",
     workType: "Full-time", workplace: "Hybrid",
@@ -19,23 +19,24 @@ window.HZ_JOBS = [
     benefits: ["Health coverage", "401(k)", "Education aid"],
     postedAt: "2026-10-13",
     industry: "Hedge fund",
-    summary: "Lead financial operations, reporting and internal controls for a growing hedge fund.",
+    summary: "Lead accounting operations, financial reporting and internal controls for a growing hedge fund.",
     description: [
-      { h: "The opportunity", p: ["Are you a strategic financial leader looking for an executive role in a hedge fund? As Comptroller, you will oversee financial operations, drive strategic planning and keep internal controls strong."] },
+      { h: "The opportunity", p: ["Are you a strategic financial leader looking for an executive role in a hedge fund? As Accounting Manager, you will oversee financial operations, drive strategic financial planning and keep internal controls strong."] },
       { h: "Qualifications", list: [
         "Bachelor's degree in accounting, finance or a related field (Master's or CPA preferred)",
+        "A track record of academic and professional excellence",
         "Advanced knowledge of accounting principles, fund accounting and financial reporting",
         "Strong leadership and analytical skills; manages complex operations and risk",
         "Sharp attention to detail in governance, budgeting and reporting",
         "Works independently, manages teams and meets critical deadlines"
       ]},
       { h: "Responsibilities", list: [
-        "Direct daily, monthly and quarterly financial operations and statements",
-        "Lead financial reporting and portfolio valuation oversight",
-        "Manage relationships with auditors, tax advisors and regulators",
+        "Direct daily, monthly and quarterly financial operations, the general ledger and financial statements",
+        "Lead financial reporting, portfolio valuation oversight and valuation committee presentations",
+        "Manage relationships with auditors, tax advisors and regulators for smooth annual audits and full compliance",
         "Manage cash flow, treasury and liquidity forecasting",
         "Build and maintain internal controls and compliance frameworks",
-        "Partner with leadership on strategy, budgeting and forecasting"
+        "Partner with leadership on strategy, budgeting, forecasting and department projects"
       ]},
       { h: "About the company", p: ["A hedge fund with 17+ years managing assets for institutional clients, high-net-worth individuals and family offices, with a collaborative, client-first culture."] }
     ]
