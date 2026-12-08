@@ -165,7 +165,6 @@ window.HZ_ES = {
   "svcd.well.2": "Diseñadas para la resiliencia y la retención",
   "svcd.crisis.1": "Guía firme cuando algo sale mal",
   "svcd.crisis.2": "Protege a su gente y su reputación",
-  "svcd.crisis.3": "Un doctorado (PhD) en psicología organizacional, a la mano cuando lo necesite",
   "svcd.hr.1": "Auditorías de estados financieros para gerencia, inversionistas, bancos y compañías de fianzas",
   "svcd.hr.2": "Preparación y radicación de planillas, a tiempo",
   "svcd.hr.3": "Valoración de negocios",
