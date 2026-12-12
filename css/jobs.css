@@ -132,3 +132,7 @@
 @keyframes jobs-nudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
 @media (prefers-reduced-motion: reduce) { .jobs-grid { scroll-behavior: auto; } .jobs-more .arr { animation: none; } }
 @media (max-width: 560px) { .jobs-grid { max-height: 68vh; } }
+
+/* Polish 2026-12-11: phone filters stack so the labels aren't cut off; 44px "scroll for more" */
+@media (max-width: 480px) { .jobs-search { grid-template-columns: 1fr; } }
+.jobs-more { min-height: 44px; }

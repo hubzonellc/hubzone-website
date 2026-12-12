@@ -1,10 +1,31 @@
 /* Hub Zone Staffing: small site script (no dependencies).
+   - BOOKING_URL: Pedro's Google Calendar booking link (set it once, just below)
    - English / Español switch (choice saved in localStorage)
    - mobile menu
    - "Add more (optional)" toggle on the candidate form
    - resume file name + size check */
 (function () {
   "use strict";
+
+  /* ================= BOOKING LINK (the only place it lives) =================
+     Paste Pedro's Google Calendar "appointment schedule" booking-page link between
+     the quotes below. Where to find it: Google Calendar > open the appointment
+     schedule > "Open booking page" (or Share > "Booking page link") > copy the
+     address. It looks like
+       https://calendar.google.com/calendar/appointments/schedules/XXXXXXXX
+     (a short https://calendar.app.google/... link opens fine but can't be shown
+     inside the page, so use the long one).
+
+     What it does:
+     - Every "Book a call" button on the site (data-book) opens book-a-call.html.
+     - Link set   -> book-a-call.html shows Google's booking calendar inside the
+                     page (the same "website embed" Google offers: the link + ?gv=true),
+                     with an "Open the booking page" link under it as a backup.
+     - Link empty -> book-a-call.html shows a short "Request a call" form instead
+                     (Netlify form "call-request") and says online booking is coming soon.
+     The Find a Job apply box (js/jobs.js) reads the same value. */
+  var BOOKING_URL = "https://calendar.google.com/calendar/appointments/schedules/AcZssZ2uK-_cr4zwbss1u5nKXknGkT2r6A0RZCzZjyvtM_XoQMla3tXDhytkWtiLRFfgZh8TQa8DTAXs";
+  window.HZ_BOOKING_URL = BOOKING_URL;
 
   var STORE_KEY = "hz-lang";
   var ES = window.HZ_ES || {};
@@ -54,6 +75,9 @@
     });
     // Tell the recruiter which language the person used
     document.querySelectorAll("input[name='language']").forEach(function (i) { i.value = lang; });
+    // Request-a-call form: preselect the language the visitor is reading in (until they pick one)
+    var pref = document.getElementById("b-lang");
+    if (pref && !pref.getAttribute("data-picked")) pref.value = lang === "es" ? "Español" : "English";
     refreshFileLabel();
   }
 
@@ -78,7 +102,7 @@
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && nav.classList.contains("is-open")) { close(); btn.focus(); }
     });
-    window.addEventListener("resize", function () { if (window.innerWidth > 920) close(); });
+    window.addEventListener("resize", function () { if (window.innerWidth > 1140) close(); });
   }
 
   /* ---------- Optional fields toggle ---------- */
@@ -130,12 +154,41 @@
     });
   }
 
+  /* ---------- Booking page (book-a-call.html) ----------
+     Every "Book a call" button (data-book) is a plain link to book-a-call.html.
+     On that page: BOOKING_URL set = Google's calendar inside the page; empty = the request form. */
+  function initBookingPage() {
+    var box = document.getElementById("book-layout");
+    if (!box) return;
+    var embed = document.getElementById("book-embed");
+    var form = document.getElementById("book-form");
+    if (!BOOKING_URL) { embed.hidden = true; form.hidden = false; return; }
+    box.classList.remove("is-form"); box.classList.add("is-embed");
+    form.hidden = true; embed.hidden = false;
+    var open = document.getElementById("book-open");
+    if (open) open.href = BOOKING_URL;
+    // Google only allows the long appointment-schedule link inside a page. Any other link: show the button only.
+    var canFrame = /^https:\/\/calendar\.google\.com\/calendar\/(u\/\d+\/)?appointments\//.test(BOOKING_URL);
+    var slot = document.getElementById("book-frame");
+    if (!canFrame) { embed.classList.add("no-frame"); return; }
+    var frame = document.createElement("iframe");
+    frame.src = BOOKING_URL + (BOOKING_URL.indexOf("?") > -1 ? "&" : "?") + "gv=true";
+    frame.title = slot.getAttribute("data-title") || "Booking calendar";
+    frame.setAttribute("loading", "eager");
+    frame.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+    slot.appendChild(frame);
+    attrs.push({ el: frame, attr: "title", key: "book.embed.frame", en: frame.title });
+  }
+
   /* ---------- Boot ---------- */
   document.addEventListener("DOMContentLoaded", function () {
     collect();
+    initBookingPage();
     document.querySelectorAll("[data-lang-btn]").forEach(function (b) {
       b.addEventListener("click", function () { setLang(b.getAttribute("data-lang-btn")); });
     });
+    var pref = document.getElementById("b-lang");
+    if (pref) pref.addEventListener("change", function () { pref.setAttribute("data-picked", "1"); });
     initMenu();
     initMoreToggle();
     initFile();

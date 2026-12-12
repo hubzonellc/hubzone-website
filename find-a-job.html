@@ -3,12 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title data-i18n="title.jobs">Find a Job | Hub Zone Staffing</title>
-<meta name="description" content="Looking for work? Send your info to Hub Zone Staffing in about a minute. A recruiter reaches out within 1 business day.">
+<title data-i18n="title.jobs">Finance &amp; Accounting Jobs | Hub Zone Staffing</title>
+<meta name="description" content="Open jobs from Hub Zone Staffing, bilingual finance and accounting recruiters. Apply in about a minute, in English or Spanish. A recruiter reaches out within 1 business day.">
 <meta name="theme-color" content="#0f2340">
-<meta property="og:title" content="Find a Job | Hub Zone Staffing">
-<meta property="og:description" content="Looking for work? Send your info to Hub Zone Staffing in about a minute. A recruiter reaches out within 1 business day.">
+<meta property="og:title" content="Finance &amp; Accounting Jobs | Hub Zone Staffing">
+<meta property="og:description" content="Open jobs from Hub Zone Staffing, bilingual finance and accounting recruiters. Apply in about a minute, in English or Spanish. A recruiter reaches out within 1 business day.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://hubzonellc.com/find-a-job.html">
+<meta property="og:image" content="https://hubzonellc.com/assets/photos/gate-hire.jpg">
+<meta property="og:site_name" content="Hub Zone Staffing">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://hubzonellc.com/find-a-job.html">
 <link rel="icon" href="assets/hubzone-icon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
 <link rel="icon" href="favicon.ico" sizes="48x48">
@@ -44,8 +49,9 @@
           <li><a href="hire-talent.html" data-i18n="nav.hire">Hire Talent</a></li>
           <li><a href="services.html" data-i18n="nav.services">Services</a></li>
           <li><a href="about.html" data-i18n="nav.about">About</a></li>
+          <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
         </ul>
-        <a class="btn btn-navy" href="contact.html" data-i18n="nav.contact">Contact</a>
+        <a class="btn btn-navy" href="book-a-call.html" data-book data-i18n="book.btn">Book a call</a>
       </nav>
     </div>
   </div>
@@ -55,15 +61,15 @@
   <div class="wrap">
     <span data-i18n="jobs.eyebrow" class="eyebrow">For job seekers</span>
     <h1 data-i18n="jobs.h1">Find your next job</h1>
-    <p data-i18n="jobs.lede" class="lede">Browse open jobs and apply in about a minute. Don’t see a fit? Send us your info and a recruiter reaches out within 1 business day.</p>
+    <p data-i18n="jobs.lede" class="lede">Open jobs from our bilingual finance and accounting recruiters. Apply in about a minute. Don’t see a fit? Send us your info and a recruiter reaches out within 1 business day.</p>
   </div>
 </section>
 
 <section class="wrap jobs-tools" aria-label="Search jobs" data-i18n-attr="aria-label:jobs.search.label">
   <div class="jobs-search">
-    <input class="q" id="jobs-q" type="search" placeholder="Search job title or keyword" aria-label="Search jobs" data-i18n-attr="placeholder:jobs.search.ph">
-    <select id="jobs-cat" aria-label="Category"></select>
-    <select id="jobs-loc" aria-label="Location"></select>
+    <input class="q" id="jobs-q" type="search" placeholder="Search job title or keyword" aria-label="Search jobs" data-i18n-attr="placeholder:jobs.search.ph; aria-label:jobs.search.label">
+    <select id="jobs-cat" aria-label="Job type" data-i18n-attr="aria-label:jobs.cat.label"></select>
+    <select id="jobs-loc" aria-label="Location" data-i18n-attr="aria-label:jobs.loc.label"></select>
     <button class="jobs-clear" id="jobs-clear" type="button" hidden>Clear filters</button>
   </div>
 </section>
@@ -157,18 +163,6 @@
   </div>
 </section>
 
-<section class="section section-mist">
-  <div class="wrap">
-    <div class="section-head">
-      <span data-i18n="roles.eyebrow" class="eyebrow">Openings</span>
-      <h2 data-i18n="roles.title">Don’t wait for a job post</h2>
-      <p data-i18n="roles.text">Don’t see your job here? Send your info anyway. Many roles are filled before they’re ever posted.</p>
-    </div>
-    <div class="roles-empty">
-      <p data-i18n="roles.none"><strong>New openings are added often.</strong> Send your info above and a recruiter will match you with roles in finance, accounting, IT and HR as they open.</p>
-    </div>
-  </div>
-</section>
 </main>
 <footer class="site-footer">
   <div class="wrap">
@@ -188,8 +182,8 @@
         <p data-i18n="foot.hours.val">Every day, 7:00 AM – 9:00 PM</p>
       </div>
       <div class="footer-col">
-        <h2 data-i18n="foot.offices">Headquarters</h2>
-        <address class="office-mini"><strong data-i18n="office.sc">South Carolina</strong>10600 Hwy 90, Suite 2401<br>Little River, SC 29566</address>
+        <h2 data-i18n="foot.offices">Offices</h2>
+        <address class="office-mini"><strong data-i18n="office.sc.hq">South Carolina · Headquarters</strong>10600 Hwy 90, Suite 2401<br>Little River, SC 29566</address>
         <address class="office-mini"><strong data-i18n="office.pr">Puerto Rico</strong>Mercantil Plaza, Suite 704<br>Hato Rey, PR 00919</address>
       </div>
       <div class="footer-col">
@@ -197,8 +191,10 @@
         <ul>
           <li><a href="find-a-job.html" data-i18n="nav.jobs">Find a Job</a></li>
           <li><a href="hire-talent.html" data-i18n="nav.hire">Hire Talent</a></li>
+          <li><a href="book-a-call.html" data-i18n="book.nav">Book a Call</a></li>
           <li><a href="services.html" data-i18n="nav.services">Services</a></li>
           <li><a href="about.html" data-i18n="nav.about">About</a></li>
+          <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
         </ul>
       </div>
     </div>

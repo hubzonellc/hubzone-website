@@ -171,7 +171,9 @@
   }
 
   // Pedro's booking page (Google Calendar appointment schedule). Empty = show "we'll call you" instead.
-  const BOOKING_URL = "";
+  // Set = a "Book a call" button that opens book-a-call.html (new tab, so a half-filled application isn't lost).
+  // Set it once in js/main.js (HZ_BOOKING_URL).
+  const BOOKING_URL = window.HZ_BOOKING_URL || "";
 
   // Apply flow (Pedro, 2026-11-29):
   // Step 1: quick apply (short form, no resume → Netlify form "quick-apply" → email to Pedro)
@@ -214,7 +216,7 @@
 
   function talkBlock(L) {
     return BOOKING_URL
-      ? `<p class="note">${esc(L.bookP)}</p><a class="btn btn-ghost apply-btn" href="${esc(BOOKING_URL)}" target="_blank" rel="noopener">${esc(L.bookBtn)} <span aria-hidden="true">↗</span></a>`
+      ? `<p class="note">${esc(L.bookP)}</p><a class="btn btn-ghost apply-btn" href="book-a-call.html" target="_blank" rel="noopener">${esc(L.bookBtn)} <span aria-hidden="true">↗</span></a>`
       : `<p class="note">${esc(L.callP)}</p>`;
   }
 

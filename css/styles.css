@@ -158,10 +158,10 @@ body::before {
 }
 .header-inner {
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
-  min-height: 72px;
+  min-height: 64px; /* slim: 64px desktop, 56px phone (see the menu breakpoint below) */
 }
-.brand { display: block; flex-shrink: 0; }
-.brand img { height: 46px; width: auto; }
+.brand { display: flex; align-items: center; min-height: 44px; flex-shrink: 0; }
+.brand img { height: 42px; width: auto; }
 .nav { display: flex; align-items: center; gap: 6px; }
 .nav-list { display: flex; align-items: center; gap: 2px; list-style: none; }
 .nav-list a {
@@ -202,7 +202,9 @@ body::before {
 .menu-toggle .bars::after { bottom: 0; }
 .header-tools { display: flex; align-items: center; gap: 10px; }
 
-@media (max-width: 920px) {
+/* Menu button instead of the full row: below 1140px (the full row + "Book a call" needs the width, esp. in Spanish) */
+@media (max-width: 1140px) {
+  .header-inner { min-height: 56px; }
   .menu-toggle { display: inline-flex; }
   .nav {
     position: absolute; left: 0; right: 0; top: 100%;
@@ -217,7 +219,7 @@ body::before {
   .nav-list a[aria-current="page"]::after { display: none; }
   .nav-list a[aria-current="page"] { background: var(--accent-soft); }
   .nav .btn { min-height: 52px; font-size: var(--step-0); }
-  .brand img { height: 40px; }
+  .brand img { height: 36px; }
 }
 
 /* ---------- Hero (home) ---------- */
@@ -616,3 +618,420 @@ a.big:hover { color: var(--accent-strong); }
 /* Service sub-label (2026-12-08): e.g. "Strategic alliance with Rivera CPA Group" */
 .svc-tag { justify-self: start; display: inline-block; background: var(--accent-soft); color: var(--navy); font-size: .8rem; font-weight: 700; letter-spacing: .02em; line-height: 1.35; padding: 5px 11px; border-radius: 999px; }
 .service-row { scroll-margin-top: 96px; } /* links like services.html#audit-tax land below the sticky header */
+
+/* =========================================================
+   Home page v2 (2026-12-11 draft): bilingual finance and accounting.
+   Same tokens, fonts and components as v1. New pieces only.
+   ========================================================= */
+
+/* Photo slot: fixed ratio + navy/teal fallback, so a missing file still looks intentional.
+   Photos are illustrative scenes (never clients, candidates or staff). */
+.photo {
+  position: relative; overflow: hidden; border-radius: var(--radius);
+  aspect-ratio: 4 / 3;
+  background:
+    radial-gradient(120% 90% at 100% 100%, rgba(45, 212, 191, .34), transparent 60%),
+    radial-gradient(rgba(255, 255, 255, .07) 1.5px, transparent 1.6px) 0 0 / 22px 22px,
+    linear-gradient(140deg, var(--navy-3), var(--navy) 70%);
+}
+.photo > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; color: transparent; }
+
+/* Hero: copy + photo, then the two doors */
+.hero-top { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(28px, 4vw, 56px); align-items: center; }
+.hero h1 { font-size: clamp(2.2rem, 1.5rem + 2.9vw, 3.5rem); }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
+.hero-photo { border: 1px solid var(--navy-3); box-shadow: 0 24px 48px rgba(0, 0, 0, .28); }
+.hero .door-title { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem); }
+@media (max-width: 860px) {
+  .hero-top { grid-template-columns: 1fr; }
+  .hero-photo { aspect-ratio: 16 / 9; }
+}
+@media (max-width: 480px) { .hero-actions .btn { flex: 1 1 100%; } }
+
+/* Track record: 3rd stat has no unit, so let the label carry it */
+.stats .stat-label { max-width: 26ch; }
+
+/* Why bilingual: heading left, three points right */
+.why { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
+.why .section-head { margin-bottom: 0; }
+.why-list { list-style: none; display: grid; }
+.why-list li { display: grid; grid-template-columns: 44px 1fr; gap: 16px; padding-block: 22px; border-top: 1px solid var(--line); }
+.why-list li:first-child { border-top: 0; padding-top: 4px; }
+.why-list li:last-child { padding-bottom: 0; }
+.why-list li > div { display: grid; gap: 6px; }
+.why-list p { color: var(--muted); }
+.why-num { font: 800 var(--step--1)/1.5 var(--font-display); letter-spacing: .08em; color: var(--accent-strong); padding-top: 3px; }
+@media (max-width: 860px) { .why { grid-template-columns: 1fr; } }
+
+/* Roles we fill */
+.roles-grid { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.role { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: grid; grid-template-rows: auto 1fr; }
+.role .photo { border-radius: 0; }
+.role-body { display: grid; gap: 6px; align-content: start; padding: 18px 20px 22px; }
+.role-body p { color: var(--muted); font-size: var(--step--1); line-height: 1.5; }
+.roles-note { margin-top: 24px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: baseline; }
+.more-link { font-weight: 700; text-decoration: none; white-space: nowrap; }
+.more-link:hover { text-decoration: underline; }
+@media (max-width: 900px) { .roles-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 420px) { .roles-grid { gap: 12px; } .role-body { padding: 14px 14px 18px; } }
+
+/* Open jobs on home: same .job-card as Find a Job (css/jobs.css), as links */
+.home-jobs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.home-jobs a.job-card { text-decoration: none; align-content: start; grid-template-rows: auto auto 1fr auto auto; }
+.home-jobs a.job-card:hover { color: inherit; }
+.home-jobs-all { margin-top: 22px; }
+@media (max-width: 900px) { .home-jobs { grid-template-columns: 1fr; } }
+
+/* How we charge */
+.fee-card {
+  margin-top: clamp(32px, 5vw, 56px);
+  display: grid; grid-template-columns: 1fr auto; gap: 20px 32px; align-items: center;
+  padding: clamp(22px, 3vw, 32px); border-radius: var(--radius);
+  background: var(--paper); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+}
+.fee-card > div { display: grid; gap: 6px; }
+.fee-card p { color: var(--muted); max-width: 60ch; }
+@media (max-width: 700px) { .fee-card { grid-template-columns: 1fr; } .fee-card .btn { justify-self: start; } }
+
+/* Where we work */
+.places { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.place { aspect-ratio: 16 / 10; display: grid; align-items: end; color: #fff; }
+.place::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(15, 35, 64, .88), rgba(15, 35, 64, .25) 55%, rgba(15, 35, 64, 0) 75%); }
+.place-body { position: relative; z-index: 1; display: grid; gap: 6px; padding: clamp(18px, 2.4vw, 28px); }
+.place-body h3 { font-size: var(--step-2); color: #fff; }
+.place-body p { color: #e6edf5; text-wrap: balance; }
+@media (max-width: 960px) { .places { grid-template-columns: 1fr 1fr; } .places > :last-child { grid-column: 1 / -1; aspect-ratio: 16 / 7; } }
+@media (max-width: 760px) { .places { grid-template-columns: 1fr; } .places > :last-child { aspect-ratio: 16 / 10; } }
+@media (max-width: 480px) { .place { aspect-ratio: 4 / 3; } }
+
+/* FAQ */
+.faq-wrap { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(24px, 5vw, 72px); align-items: start; }
+.faq-wrap .section-head { margin-bottom: 0; }
+.faq { border-top: 1px solid var(--line); }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary {
+  list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr 24px; gap: 16px; align-items: center;
+  padding: 20px 2px; font: 700 var(--step-1)/1.3 var(--font-display); color: var(--navy);
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after {
+  content: ""; width: 24px; height: 24px; border-radius: 50%;
+  background: var(--accent-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 7v10M7 12h10' fill='none' stroke='%230b7a6f' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") center/16px no-repeat;
+  transition: transform .2s;
+}
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq summary:hover { color: var(--accent-strong); }
+.faq details p { color: var(--muted); padding: 0 40px 22px 2px; max-width: 64ch; }
+@media (max-width: 860px) { .faq-wrap { grid-template-columns: 1fr; } }
+
+/* Ordered lists keep the browser's 40px indent unless reset (v1 only reset ul) */
+.steps, .why-list { margin: 0; padding: 0; }
+
+/* v2: photos behind the two path cards (picture council 12/11: A for hiring, C-style for job seekers) */
+.door--photo { overflow: hidden; background-color: var(--navy-2); background-repeat: no-repeat; background-size: cover; background-position: right center; }
+.door--hire { background-image: linear-gradient(90deg, rgba(24,51,90,.97) 0%, rgba(24,51,90,.92) 48%, rgba(24,51,90,.55) 78%, rgba(24,51,90,.35) 100%), url(../assets/photos/hiring.jpg); background-position: 70% 30%; }
+.door--work { background-image: linear-gradient(90deg, rgba(24,51,90,.97) 0%, rgba(24,51,90,.92) 48%, rgba(24,51,90,.55) 78%, rgba(24,51,90,.35) 100%), url(../assets/photos/seeking.jpg); background-position: 60% 40%; }
+.door--photo:hover { background-color: #1c3a65; }
+@media (max-width: 760px) {
+  .door--hire, .door--work { background-image: linear-gradient(180deg, rgba(24,51,90,.80) 0%, rgba(24,51,90,.94) 55%), var(--door-img); }
+  .door--hire { --door-img: url(../assets/photos/hiring.jpg); }
+  .door--work { --door-img: url(../assets/photos/seeking.jpg); }
+}
+
+/* =========================================================
+   Home page v3 (2026-12-11 draft): "choose your path".
+   1) .gate  = full-screen split choice (I'm Hiring | I'm Looking for Work)
+   2) .paths = sticky tab bar + one tab panel per path (js/home.js)
+   Same tokens and fonts. Calm motion only; all of it is off under
+   prefers-reduced-motion (see "Motion" above).
+   ========================================================= */
+:root { --header-h: 65px; } /* sticky header: 64px + 1px line */
+@media (max-width: 1140px) { :root { --header-h: 57px; } }
+
+/* Home, while the gate shows: minimal header (logo + EN/ES + Menu) so the choice stays the focus.
+   The menu opens as a small card. Once a side is picked (body.gate-done) the header is the same
+   full menu as every other page. */
+@media (min-width: 1141px) {
+  .home:not(.gate-done) .menu-toggle { display: inline-flex; }
+  .home:not(.gate-done) .header-inner { position: relative; }
+  .home:not(.gate-done) .nav {
+    position: absolute; top: calc(100% + 8px); right: max(var(--gutter), env(safe-area-inset-right, 0px));
+    width: 280px; flex-direction: column; align-items: stretch; gap: 8px;
+    background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 10px 10px 14px; box-shadow: 0 18px 40px rgba(15, 35, 64, .16);
+  }
+  .home:not(.gate-done) .nav:not(.is-open) { display: none; }
+  .home:not(.gate-done) .nav-list { flex-direction: column; align-items: stretch; }
+  .home:not(.gate-done) .nav-list a { padding: 12px 14px; border-radius: 10px; }
+  .home:not(.gate-done) .nav-list a[aria-current="page"]::after { display: none; }
+  .home:not(.gate-done) .nav-list a[aria-current="page"] { background: var(--accent-soft); }
+  .home:not(.gate-done) .nav .btn { min-height: 48px; font-size: var(--step-0); }
+}
+
+/* ---------- The gate ---------- */
+.gate {
+  display: flex; flex-direction: column;
+  height: calc(100vh - var(--header-h)); height: calc(100svh - var(--header-h));
+  min-height: 500px;
+  background: var(--navy); color: #fff;
+}
+.gate-lead {
+  display: grid; gap: 8px; justify-items: center; text-align: center;
+  padding: clamp(14px, 2.2vh, 24px) var(--gutter) clamp(14px, 2.2vh, 22px);
+}
+.gate-kicker {
+  font: 700 var(--step--1)/1.35 var(--font-display); text-transform: uppercase; letter-spacing: .12em;
+  color: var(--accent-on-dark); text-wrap: balance;
+}
+.gate-lead h1 { color: #fff; font-size: clamp(1.6rem, 1.1rem + 1.7vw, 2.5rem); }
+
+.gate-panels { position: relative; flex: 1 1 auto; min-height: 0; display: flex; }
+.gate-panel {
+  position: relative; isolation: isolate; overflow: hidden;
+  flex: 1 1 0; min-width: 0; min-height: 0;
+  display: flex; align-items: flex-end;
+  color: #fff; text-decoration: none;
+  background: linear-gradient(140deg, var(--navy-3), var(--navy) 70%); /* shows if the photo is missing */
+  transition: flex-grow .7s cubic-bezier(.2, .7, .2, 1);
+}
+.gate-panel:hover { color: #fff; }
+.gate-panel > img {
+  position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover;
+  filter: brightness(.82) saturate(.92); transform: scale(1.05);
+  transition: filter .7s ease, transform 1.4s cubic-bezier(.2, .7, .2, 1);
+}
+.gate-panel--hire > img { object-position: 68% 45%; }
+.gate-panel--work > img { object-position: 72% 40%; }
+/* navy wash so white type always reads on the photo */
+.gate-panel::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(to top, rgba(15, 35, 64, .96) 0%, rgba(15, 35, 64, .8) 34%, rgba(15, 35, 64, .38) 68%, rgba(15, 35, 64, .3) 100%);
+  transition: opacity .7s ease;
+}
+.gate-panel:focus-visible { outline: 3px solid var(--accent-on-dark); outline-offset: -6px; border-radius: 0; }
+
+.gate-body {
+  display: grid; gap: 12px; justify-items: start;
+  padding: clamp(20px, 4vw, 56px); padding-bottom: clamp(22px, 4.6vw, 60px);
+}
+.gate-title {
+  font: 800 clamp(2.2rem, 1rem + 3.2vw, 3.75rem)/1.02 var(--font-display); letter-spacing: -.025em;
+  max-width: 7.2em; /* fixed measure: the title never re-wraps while a panel widens */
+  text-shadow: 0 2px 24px rgba(15, 35, 64, .45);
+}
+.gate-text { color: #e6edf5; font-size: var(--step-1); line-height: 1.4; max-width: 24ch; }
+.gate-go {
+  margin-top: 8px; display: inline-flex; align-items: center; gap: 12px;
+  min-height: 60px; padding: 14px 30px; border-radius: 999px;
+  background: var(--accent); color: var(--navy);
+  font: 700 var(--step-1)/1 var(--font-display); white-space: nowrap;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .28);
+  transition: background-color .25s, transform .25s;
+}
+.gate-go .arrow { transition: transform .25s; }
+
+/* the hub from the logo sits on the line between the two paths */
+.gate-hub { position: relative; z-index: 2; flex: 0 0 0; width: 0; pointer-events: none; }
+.gate-hub::before { content: ""; position: absolute; top: 0; bottom: 0; left: -.5px; width: 1px; background: rgba(255, 255, 255, .28); }
+.gate-hub svg {
+  position: absolute; top: 42%; left: 0; width: 116px; height: 116px; max-width: none; margin: -58px 0 0 -58px; overflow: visible;
+  border-radius: 50%; background: radial-gradient(circle, rgba(15, 35, 64, .82) 0 52%, rgba(15, 35, 64, 0) 72%);
+}
+.gate-hub .spoke { stroke: rgba(255, 255, 255, .6); stroke-width: 2; stroke-dasharray: 4 6; }
+.gate-hub .node { fill: var(--accent-on-dark); }
+.gate-hub .core { fill: #fff; }
+.gate-hub .pulse { fill: none; stroke: var(--accent-on-dark); stroke-width: 1.5; opacity: .6; transform-origin: 70px 70px; animation: pulse 3.2s ease-out infinite; }
+
+/* desktop: the side you point at opens up and brightens */
+@media (hover: hover) and (min-width: 821px) {
+  .gate-panel:hover, .gate-panel:focus-visible { flex-grow: 1.3; }
+  .gate-panel:hover > img, .gate-panel:focus-visible > img { filter: brightness(1.04) saturate(1.02); transform: scale(1); }
+  .gate-panel:hover::before, .gate-panel:focus-visible::before { opacity: .78; }
+  .gate-panel:hover .gate-go, .gate-panel:focus-visible .gate-go { background: var(--accent-on-dark); transform: translateY(-2px); }
+  .gate-panel:hover .gate-go .arrow, .gate-panel:focus-visible .gate-go .arrow { transform: translateX(5px); }
+}
+.gate-panel:active .gate-go { transform: translateY(1px); }
+
+/* phone + small tablet: the two panels stack, each about half the screen */
+@media (max-width: 820px) {
+  .gate { min-height: 440px; }
+  .gate-panels { flex-direction: column; }
+  .gate-hub { display: none; }
+  .gate-panel + .gate-hub + .gate-panel { border-top: 1px solid rgba(255, 255, 255, .28); }
+  .gate-lead { gap: 6px; padding-block: 12px; }
+  .gate-kicker { font-size: .7rem; letter-spacing: .07em; }
+  .gate-kicker > span { display: block; }
+  .gate-kicker > .sep { display: none; }
+  .gate-lead h1 { font-size: 1.5rem; }
+  .gate-body { gap: 7px; padding: 16px var(--gutter) 18px; width: 100%; }
+  .gate-body .door-kicker { font-size: .75rem; }
+  .gate-title { font-size: clamp(1.85rem, 1.2rem + 3.4vw, 2.6rem); max-width: none; }
+  .gate-text { font-size: var(--step-0); max-width: 30ch; }
+  .gate-go { min-height: 50px; padding: 10px 24px; font-size: var(--step-0); margin-top: 6px; }
+  .gate-panel::before { background: linear-gradient(to top, rgba(15, 35, 64, .96) 0%, rgba(15, 35, 64, .84) 45%, rgba(15, 35, 64, .4) 85%, rgba(15, 35, 64, .34) 100%); }
+  .gate-panel--hire > img { object-position: 70% 40%; }
+  .gate-panel--work > img { object-position: 75% 35%; }
+}
+@media (max-width: 820px) and (max-height: 640px) {
+  .gate-text { display: none; }
+}
+
+/* ---------- The paths: side switch (in the page, NOT sticky) + panels ---------- */
+.path-tabs { background: var(--mist); }
+.path-tabs .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; padding-top: clamp(14px, 2.4vw, 26px); }
+.start-over {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 6px 0 0;
+  border: 0; background: transparent; cursor: pointer; color: var(--muted);
+  font: 600 var(--step--1)/1 var(--font-body);
+}
+.start-over:hover { color: var(--navy); }
+.start-over:hover span:last-child { text-decoration: underline; text-underline-offset: 3px; }
+.tablist {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 4px; width: min(100%, 420px);
+  padding: 4px; border-radius: 999px; background: #fff; border: 1px solid var(--line);
+}
+@media (max-width: 560px) { .path-tabs .wrap { gap: 2px; } .tablist { width: 100%; } }
+/* "Looking for work instead?" at the bottom of each side */
+.path-cross { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--paper); color: var(--muted); }
+.path-cross .wrap { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2px 12px; padding-block: 12px; text-align: center; }
+.path-switch { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 700; text-decoration: none; }
+.path-switch:hover { text-decoration: underline; }
+.tab {
+  min-height: 44px; padding: 6px 12px; border: 0; border-radius: 999px; cursor: pointer;
+  background: transparent; color: var(--muted);
+  font: 700 var(--step-0)/1.1 var(--font-display);
+  transition: background-color .25s, color .25s, box-shadow .25s;
+}
+.tab:hover { color: var(--navy); background: var(--mist); }
+.tab[aria-selected="true"] { background: var(--navy); color: #fff; box-shadow: 0 4px 14px rgba(15, 35, 64, .22); }
+.tab[aria-selected="true"] > span::before {
+  content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 9px; border-radius: 50%;
+  background: var(--accent-on-dark); vertical-align: .08em;
+}
+.tabpanel.is-entering { animation: path-in .38s ease both; }
+@keyframes path-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+#how-hiring { scroll-margin-top: var(--header-h); }
+@media (max-width: 480px) { .tab { font-size: .95rem; padding-inline: 6px; } .tab[aria-selected="true"] > span::before { margin-right: 7px; } }
+
+/* top of each path */
+.path-head { background: var(--mist); padding-block: clamp(22px, 3.4vw, 44px) clamp(40px, 6vw, 72px); }
+.path-head-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(28px, 4vw, 56px); align-items: center; }
+.path-copy { display: grid; gap: 18px; justify-items: start; }
+.path-copy--wide { max-width: 780px; margin-bottom: clamp(26px, 4vw, 40px); }
+.path-title { font-size: clamp(2.1rem, 1.4rem + 2.8vw, 3.4rem); letter-spacing: -.02em; }
+.path-title .accent { color: var(--accent-strong); }
+.path-photo { box-shadow: 0 24px 48px rgba(15, 35, 64, .18); }
+.path-actions { margin-top: 26px; }
+@media (max-width: 860px) {
+  .path-head-grid { grid-template-columns: 1fr; }
+  .path-photo { aspect-ratio: 16 / 9; }
+}
+@media (max-width: 480px) { .path-head .hero-actions .btn { flex: 1 1 100%; } }
+
+/* "Hablamos español" note (job seekers) */
+.es-band { background: var(--mist); padding-block: clamp(28px, 4vw, 44px); }
+.es-note {
+  display: grid; grid-template-columns: 1fr auto; gap: 16px 32px; align-items: center;
+  padding: clamp(20px, 3vw, 30px); border-radius: var(--radius);
+  background: var(--paper); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+}
+.es-note > div { display: grid; gap: 6px; }
+.es-note p { color: var(--muted); max-width: 60ch; }
+html[lang="es"] .es-to-es, html:not([lang="es"]) .es-to-en { display: none; }
+@media (max-width: 700px) { .es-note { grid-template-columns: 1fr; } .es-note .btn { justify-self: start; } }
+
+/* Founder photo: head-and-shoulders crop, smaller, framed (12/11) */
+.split:has(.founder-frame) { grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: clamp(32px, 6vw, 80px); align-items: center; }
+.founder-frame { width: 100%; max-width: 380px; justify-self: center; border-radius: 20px; box-shadow: 0 24px 48px -24px rgba(11, 31, 58, .45); outline: 6px solid #fff; outline-offset: -6px; }
+.founder-frame::after { content: ""; position: absolute; inset: auto 0 0 0; height: 6px; background: linear-gradient(90deg, var(--navy, #0b1f3a), var(--accent)); }
+.founder-frame { background: #13294a; }
+.founder-frame img { object-position: 50% 15%; }
+@media (max-width: 820px) { .split:has(.founder-frame) { grid-template-columns: 1fr; } .founder-frame { max-width: 300px; } }
+
+/* Gate hides completely once a side is picked (12/11) */
+.gate[hidden], .paths[hidden], .tabpanel[hidden] { display: none !important; }
+
+
+/* =========================================================
+   Polish pass (2026-12-11): spacing, tap targets, booking page.
+   ========================================================= */
+/* Header: nav row a touch tighter so six links + "Book a call" fit */
+.nav-list a { padding: 10px 12px; }
+.nav .btn { white-space: nowrap; }
+.nav .btn[aria-current="page"] { background: var(--accent-strong); }
+
+/* Footer + info cards: a second heading in the same column needs air above it */
+.footer-col h2:not(:first-child) { margin-top: 14px; }
+.info-card h3:not(:first-child) { margin-top: 8px; }
+.info-card p { color: var(--muted); }
+.book-card { background: var(--accent-soft); }
+.book-card h3 { color: var(--navy); }
+
+/* Phone: finger-size targets (44px) for footer links, language switch, phone/email links */
+@media (max-width: 1140px) {
+  .lang-switch button { min-width: 44px; min-height: 40px; }
+  .footer-col ul { gap: 0; }
+  .footer-col ul a, .footer-col > a { display: inline-block; padding-block: 11px; }
+  .footer-col h2:not(:first-child) { margin-top: 10px; }
+  .footer-bottom a { display: inline-block; padding-block: 12px; }
+  .footer-bottom { align-items: center; }
+  .info-card { gap: 6px; }
+  .info-card .big { display: block; padding-block: 9px; }
+  .info-card h3:not(:first-child) { margin-top: 12px; }
+  .roles-note a { display: inline-block; padding-block: 10px; }
+  .jobs-meta a { display: inline-block; padding-block: 11px; }
+}
+
+/* Gate lead on phones: niche on one line, places on the next (no awkward 4-line wrap in Spanish) */
+@media (max-width: 820px) {
+  .gate-kicker { text-wrap: wrap; }
+  .gate-kicker > span { white-space: nowrap; font-size: min(.7rem, 2.6vw); }
+  .gate-kicker > span:last-child { color: var(--muted-on-dark); letter-spacing: .05em; }
+}
+
+/* Consent line (book-a-call request form) */
+.consent-line { display: flex; gap: 12px; align-items: flex-start; color: var(--muted); font-size: var(--step--1); line-height: 1.5; cursor: pointer; }
+.consent-line input { width: 20px; height: 20px; margin: 1px 0 0; flex: none; accent-color: var(--accent-strong); }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 16px; }
+.field-row > * { min-width: 0; }
+@media (max-width: 560px) { .field-row { grid-template-columns: 1fr; } }
+
+/* ---------- Book a call page ---------- */
+.book-section { padding-top: clamp(28px, 4vw, 48px); }
+.book-layout { display: grid; gap: clamp(28px, 4vw, 56px); align-items: start; }
+.book-layout > * { min-width: 0; }
+.book-layout.is-form { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.book-aside { padding-top: 0; }
+.book-notes { display: grid; gap: 22px; }
+.book-photo { aspect-ratio: 4 / 3; box-shadow: 0 24px 48px -24px rgba(15, 35, 64, .35); }
+/* calendar state: the calendar gets the full width, the notes sit under it in two columns */
+.book-layout.is-embed { grid-template-columns: 1fr; }
+.book-layout.is-embed .book-aside { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
+.book-embed { display: grid; gap: 16px; }
+.book-embed-head { display: grid; gap: 6px; }
+.book-embed-head h2 { font-size: var(--step-2); }
+.book-embed-head p, .book-alt { color: var(--muted); }
+.book-frame { border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); box-shadow: var(--shadow); overflow: hidden; }
+.book-frame iframe { display: block; width: 100%; height: 820px; border: 0; }
+.book-alt { font-size: var(--step--1); }
+.book-alt a { display: inline-block; padding-block: 11px; font-weight: 700; }
+.book-embed.no-frame .book-frame, .book-embed.no-frame .book-alt > span:first-child { display: none; }
+.book-embed.no-frame .book-alt a { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 12px 24px; border-radius: 999px; background: var(--accent); color: var(--navy); text-decoration: none; font: 700 var(--step-0)/1.1 var(--font-display); }
+@media (max-width: 900px) {
+  .book-layout.is-form { grid-template-columns: 1fr; }
+  .book-layout.is-embed .book-aside { grid-template-columns: 1fr; }
+  .book-frame iframe { height: 900px; }
+}
+@media (max-width: 560px) {
+  /* let the calendar run edge to edge on phones: more room for Google's own layout */
+  .book-frame { margin-inline: calc(-1 * var(--gutter)); border-radius: 0; border-inline: 0; box-shadow: none; }
+}
+
+/* Very small phones (under 350px): the Menu button keeps its icon, the word is for screen readers only */
+@media (max-width: 350px) {
+  .header-inner { gap: 8px; }
+  .menu-toggle { min-width: 44px; padding: 0 12px; justify-content: center; }
+  .menu-toggle > span:last-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .lang-switch button { min-width: 38px; padding: 0 6px; }
+}
+.office-tag { line-height: 1.4; }
