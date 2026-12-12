@@ -203,6 +203,8 @@ window.HZ_ES = {
   "legal.updated": "Última actualización: noviembre de 2026",
   "title.privacy.1.h": "Qué recopilamos",
   "title.privacy.1.p": "Cuando llena un formulario recopilamos lo que nos envía: su nombre, correo, teléfono, el trabajo que busca o los puestos que necesita, y cualquier currículum, enlace o nota que agregue.",
+  "title.privacy.b.h": "Cuando agenda una llamada",
+  "title.privacy.b.p": "Su nombre, empresa, teléfono, correo y nota se guardan en nuestro Google Calendar para llamarle a esa hora, y Google le envía la invitación por correo. Solo los usamos para esa llamada y el seguimiento que usted pida.",
   "title.privacy.2.h": "Cómo lo usamos",
   "title.privacy.2.p": "Solo para contactarle y para conectar candidatos con empresas. Con su permiso, podemos compartir el perfil de un candidato con una empresa que está contratando.",
   "title.privacy.3.h": "Lo que nunca hacemos",

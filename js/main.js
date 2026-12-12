@@ -36,7 +36,7 @@
      Empty -> nothing changes: the page uses BOOKING_URL above (Google's calendar inside the page,
               or the "Request a call" form when that is empty too).
      Local preview only: book-a-call.html?booking=mock shows made-up times and sends nothing. */
-  var BOOKING_API = "";
+  var BOOKING_API = "https://script.google.com/macros/s/AKfycbwmlhjdqH3an_Y-lrMs8mPV5qZDYeEckuON2ODdoaAVo8XhPjIDHmEGM-wSdB0NCB1b/exec";
   var BOOKING_API_ON = (function () {
     var local = /^(localhost|127\.0\.0\.1|)$/.test(location.hostname);
     if (local && /[?&]booking=mock(&|$)/.test(location.search)) return "mock";
