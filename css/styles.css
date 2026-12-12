@@ -1035,3 +1035,69 @@ html[lang="es"] .es-to-es, html:not([lang="es"]) .es-to-en { display: none; }
   .lang-switch button { min-width: 38px; padding: 0 6px; }
 }
 .office-tag { line-height: 1.4; }
+
+/* ---------- Our booking calendar (js/booking.js, book-a-call.html, on when BOOKING_API is set) ----------
+   Same widget as Clientline's /book-a-call, in Hub Zone's navy + teal. */
+.book-layout.is-bk { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.bk-card { padding: 22px 14px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+.bk-head { display: grid; gap: 6px; margin: 0 4px 16px; }
+.bk-head h2, .bk-done h2, .bk-fail h2 { font-size: var(--step-2); }
+.bk-head p { color: var(--muted); font-size: var(--step--1); }
+.bk-month { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.bk-month strong { font: 700 var(--step-1)/1.2 var(--font-display); color: var(--navy); }
+.bk-nav { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid var(--line); background: #fff; color: var(--navy); font-size: 1.5rem; line-height: 1; cursor: pointer; }
+.bk-nav span { margin-top: -3px; }
+.bk-nav:hover:not(:disabled) { border-color: var(--navy); }
+.bk-nav:disabled { opacity: .35; cursor: default; }
+.bk-dow, .bk-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
+.bk-dow span { padding: 8px 0 6px; text-align: center; font: 700 .7rem/1 var(--font-body); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.bk-grid.is-loading { opacity: .55; }
+.bk-day { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-width: 0; min-height: 54px; padding: 0; border: 1.5px solid transparent; border-radius: var(--radius-sm); background: transparent; font: 600 1.08rem/1 var(--font-body); color: var(--navy); cursor: pointer; transition: background-color .15s ease, border-color .15s ease, transform .15s ease; }
+.bk-day:disabled { color: #8a97a8; font-weight: 500; cursor: default; }
+.bk-day.is-other:disabled { color: #c3ccd7; }
+.bk-day.is-open { background: #fff; border-color: var(--line); box-shadow: 0 1px 2px rgba(15, 35, 64, .06); }
+.bk-day.is-open::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.bk-day.is-open:hover { border-color: var(--navy); transform: translateY(-1px); }
+.bk-day.is-open[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.bk-day.is-open[aria-pressed="true"]::after { background: var(--accent-on-dark); }
+.bk-day.is-today .bk-num { box-shadow: 0 2px 0 var(--accent); padding-bottom: 2px; }
+.bk-day.is-full { background: var(--mist); color: var(--muted); }
+.bk-tag { font: 700 .6rem/1 var(--font-body); letter-spacing: .06em; text-transform: uppercase; }
+.bk-times { margin-top: 16px; padding: 16px 4px 0; border-top: 1px solid var(--line); min-height: 104px; }
+.bk-times h3 { font-size: var(--step-1); margin-bottom: 12px; }
+.bk-hint { color: var(--muted); }
+.bk-notice { margin-bottom: 12px; padding: 10px 14px; border-radius: var(--radius-sm); background: var(--accent-soft); border: 1.5px solid var(--accent-strong); font-size: var(--step--1); }
+.bk-time-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 10px; }
+.bk-time { min-height: 54px; padding: 0 10px; border-radius: var(--radius-sm); border: 1.5px solid var(--navy); background: #fff; color: var(--navy); font: 600 1.05rem/1 var(--font-body); cursor: pointer; transition: background-color .15s ease, color .15s ease; }
+.bk-time:hover { background: var(--navy); color: #fff; }
+.bk-picked { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 22px; padding: 14px 16px; border-radius: var(--radius-sm); background: var(--accent-soft); }
+.bk-picked p { display: grid; gap: 3px; min-width: 0; }
+.bk-picked span { font: 700 .74rem/1.2 var(--font-body); letter-spacing: .08em; text-transform: uppercase; color: var(--accent-strong); }
+.bk-picked strong { font: 700 var(--step-1)/1.25 var(--font-display); color: var(--navy); }
+.bk-change { flex: none; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1.5px solid var(--navy); background: transparent; color: var(--navy); font: 700 .92rem/1 var(--font-body); cursor: pointer; }
+.bk-change:hover { background: var(--navy); color: #fff; }
+.bk-form .field { align-content: start; }
+#bk-month:focus, #bk-when:focus, #bk-done-title:focus, #bk-error:focus { outline: 0; }
+.bk-form .textarea { min-height: 96px; }
+.bk-error { display: grid; gap: 6px; padding: 12px 16px; border-radius: var(--radius-sm); border: 1.5px solid var(--danger); background: #fdf1f0; color: var(--danger); font-weight: 600; }
+.bk-error-contact { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.bk-error-contact a { color: var(--navy); font-weight: 700; overflow-wrap: anywhere; }
+.bk-wait, .bk.is-sending .bk-go { display: none; }
+.bk.is-sending .bk-wait { display: inline; }
+.bk.is-sending .btn { opacity: .7; cursor: progress; }
+.bk-done, .bk-fail { display: grid; gap: 12px; justify-items: start; padding: 10px 6px; }
+.bk-done-main { font: 700 var(--step-1)/1.3 var(--font-display); color: var(--navy); }
+.bk-done p:last-child, .bk-fail > p { color: var(--muted); }
+.bk-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.bk-fail .book-alt { margin-top: 0; }
+@media (min-width: 620px) {
+  .bk-card { padding: 30px 34px 32px; }
+  .bk-head, .bk-times { margin-inline: 0; padding-inline: 0; }
+  .bk-dow, .bk-grid { gap: 8px; }
+  .bk-day { min-height: 62px; font-size: 1.18rem; }
+  .bk-dow span { font-size: .76rem; }
+  .bk-time-list { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+}
+@media (max-width: 900px) { .book-layout.is-bk { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .bk-actions .btn { flex: 1 1 100%; } }
+@media (prefers-reduced-motion: reduce) { .bk-day, .bk-time { transition: none; } .bk-day.is-open:hover { transform: none; } }

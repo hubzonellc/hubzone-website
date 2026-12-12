@@ -1,5 +1,6 @@
 /* Hub Zone Staffing: small site script (no dependencies).
    - BOOKING_URL: Pedro's Google Calendar booking link (set it once, just below)
+   - BOOKING_API: our own booking calendar's engine link (just below BOOKING_URL; empty = off)
    - English / Español switch (choice saved in localStorage)
    - mobile menu
    - "Add more (optional)" toggle on the candidate form
@@ -26,6 +27,23 @@
      The Find a Job apply box (js/jobs.js) reads the same value. */
   var BOOKING_URL = "https://calendar.google.com/calendar/appointments/schedules/AcZssZ2uK-_cr4zwbss1u5nKXknGkT2r6A0RZCzZjyvtM_XoQMla3tXDhytkWtiLRFfgZh8TQa8DTAXs";
   window.HZ_BOOKING_URL = BOOKING_URL;
+
+  /* ================= OUR BOOKING CALENDAR (Clientline engine) =================
+     Paste Hub Zone's engine web-app link (Apps Script Deploy > Web app, ends in /exec)
+     between the quotes, e.g. "https://script.google.com/macros/s/XXXXXXXX/exec".
+     Set   -> book-a-call.html shows our own big click-a-day calendar (js/booking.js):
+              14 days ahead, taken times close by themselves, bookings land in Pedro's calendar.
+     Empty -> nothing changes: the page uses BOOKING_URL above (Google's calendar inside the page,
+              or the "Request a call" form when that is empty too).
+     Local preview only: book-a-call.html?booking=mock shows made-up times and sends nothing. */
+  var BOOKING_API = "";
+  var BOOKING_API_ON = (function () {
+    var local = /^(localhost|127\.0\.0\.1|)$/.test(location.hostname);
+    if (local && /[?&]booking=mock(&|$)/.test(location.search)) return "mock";
+    var a = String(BOOKING_API || "").trim();
+    return /^https:\/\/[^\s"'<>]+$/.test(a) ? a : "";
+  })();
+  window.HZ_BOOKING_API = BOOKING_API_ON;   // js/booking.js reads this
 
   var STORE_KEY = "hz-lang";
   var ES = window.HZ_ES || {};
@@ -156,12 +174,19 @@
 
   /* ---------- Booking page (book-a-call.html) ----------
      Every "Book a call" button (data-book) is a plain link to book-a-call.html.
-     On that page: BOOKING_URL set = Google's calendar inside the page; empty = the request form. */
+     On that page: BOOKING_API set = our own calendar (js/booking.js runs it);
+     else BOOKING_URL set = Google's calendar inside the page; both empty = the request form. */
   function initBookingPage() {
     var box = document.getElementById("book-layout");
     if (!box) return;
     var embed = document.getElementById("book-embed");
     var form = document.getElementById("book-form");
+    var bk = document.getElementById("bk");
+    if (BOOKING_API_ON && bk) {
+      box.classList.remove("is-form"); box.classList.add("is-bk");
+      embed.hidden = true; form.hidden = true; bk.hidden = false;
+      return;
+    }
     if (!BOOKING_URL) { embed.hidden = true; form.hidden = false; return; }
     box.classList.remove("is-form"); box.classList.add("is-embed");
     form.hidden = true; embed.hidden = false;

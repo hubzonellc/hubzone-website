@@ -24,6 +24,7 @@
 <link rel="stylesheet" href="css/styles.css">
 <script src="js/i18n.js" defer></script>
 <script src="js/main.js" defer></script>
+<script src="js/booking.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to content</a>
@@ -61,13 +62,78 @@
   </div>
 </section>
 
-<!-- Booking: js/main.js decides which of the two blocks shows.
-     BOOKING_URL set   = #book-embed (Google Calendar booking page inside the page).
-     BOOKING_URL empty = #book-form (short "Request a call" Netlify form). The form is plain HTML,
+<!-- Booking: js/main.js decides which block shows.
+     BOOKING_API set   = #bk (our own big click-a-day calendar, js/booking.js).
+     else BOOKING_URL set = #book-embed (Google Calendar booking page inside the page).
+     both empty        = #book-form (short "Request a call" Netlify form). The form is plain HTML,
      so Netlify detects it and it is also what shows without JavaScript. -->
 <section class="section book-section">
   <div class="wrap book-layout is-form" id="book-layout">
     <div class="book-main">
+      <div class="bk" id="bk" hidden>
+        <div class="bk-card">
+          <div data-bk-step="pick">
+            <div class="bk-head">
+              <h2 data-i18n="bk.title">Choose a day</h2>
+              <p data-i18n="bk.sub">Days with a dot have open times. All times are Eastern Time (ET).</p>
+            </div>
+            <div class="bk-month">
+              <button type="button" class="bk-nav" data-bk-prev aria-label="Previous month" data-i18n-attr="aria-label:bk.prev" disabled><span aria-hidden="true">‹</span></button>
+              <strong id="bk-month" tabindex="-1" aria-live="polite"></strong>
+              <button type="button" class="bk-nav" data-bk-next aria-label="Next month" data-i18n-attr="aria-label:bk.next" disabled><span aria-hidden="true">›</span></button>
+            </div>
+            <div class="bk-dow" id="bk-dow" aria-hidden="true"></div>
+            <div class="bk-grid" id="bk-grid" role="group" aria-labelledby="bk-month"></div>
+            <div class="bk-times" id="bk-times" aria-live="polite"></div>
+          </div>
+
+          <div data-bk-step="form" hidden>
+            <div class="bk-picked">
+              <p><span data-i18n="bk.picked">Your call</span><strong id="bk-when" tabindex="-1"></strong></p>
+              <button type="button" class="bk-change" data-bk-back data-i18n="bk.change">Change</button>
+            </div>
+            <form class="form bk-form" id="bk-form">
+              <p class="hidden-field" aria-hidden="true"><label>Website (leave empty) <input type="text" name="website" tabindex="-1" autocomplete="off"></label></p>
+              <div class="field-row">
+                <div class="field"><label for="bk-name"><span data-i18n="form.name">Full name</span></label><input class="input" id="bk-name" name="name" type="text" autocomplete="name" minlength="2" maxlength="80" required></div>
+                <div class="field"><label for="bk-company"><span data-i18n="form.company">Company</span> <span data-i18n="form.opt" class="opt">(optional)</span></label><input class="input" id="bk-company" name="business" type="text" autocomplete="organization" maxlength="100"></div>
+              </div>
+              <div class="field-row">
+                <div class="field"><label for="bk-phone"><span data-i18n="form.phone">Phone</span></label><input class="input" id="bk-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" pattern="[^0-9]*([0-9][^0-9]*){7,15}" maxlength="30" required></div>
+                <div class="field"><label for="bk-email"><span data-i18n="form.email">Email</span></label><input class="input" id="bk-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" aria-describedby="bk-email-hint" required><small class="hint" id="bk-email-hint" data-i18n="bk.emailHint">Your calendar invite goes here.</small></div>
+              </div>
+              <div class="field"><label for="bk-note"><span data-i18n="book.form.msg">What would you like to talk about?</span> <span data-i18n="form.opt" class="opt">(optional)</span></label><textarea class="textarea" id="bk-note" name="note" rows="3" maxlength="600"></textarea></div>
+              <div class="bk-error" id="bk-error" role="alert" tabindex="-1" hidden>
+                <p id="bk-error-text"></p>
+                <p class="bk-error-contact" id="bk-error-contact" hidden><a href="tel:+18432675538">(843) 267-5538</a> <a href="mailto:privera@hubzonellc.com">privera@hubzonellc.com</a></p>
+              </div>
+              <div class="form-foot">
+                <button class="btn btn-primary btn-block" type="submit" id="bk-submit"><span class="bk-go" data-i18n="bk.submit">Book my call</span><span class="bk-wait" data-i18n="bk.sending">Booking…</span></button>
+                <p class="fine"><span data-i18n="book.form.fine">We only use your info to set up this call. We never sell it.</span> <a href="privacy.html" data-i18n="foot.privacy">Privacy Policy</a></p>
+              </div>
+            </form>
+          </div>
+
+          <div class="bk-done" data-bk-step="done" hidden>
+            <svg viewBox="0 0 48 48" width="56" height="56" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#e3f6f3"/><path d="M15 24.5l6.2 6.2L33.5 18" fill="none" stroke="#0b7a6f" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <h2 id="bk-done-title" tabindex="-1" data-i18n="bk.doneTitle">You’re booked</h2>
+            <p class="bk-done-main" id="bk-done-text" role="status"></p>
+            <p data-i18n="bk.doneMail">Check your email for the calendar invite. We’ll call you at the number you gave.</p>
+          </div>
+
+          <div class="bk-fail" data-bk-step="fail" hidden>
+            <h2 data-i18n="bk.failTitle">The calendar isn’t loading</h2>
+            <p data-i18n="bk.failText">Call or email us and we’ll set up a time with you, in English or Spanish.</p>
+            <div class="bk-actions">
+              <a class="btn btn-primary" href="tel:+18432675538"><span data-i18n="bk.call">Call</span><span>(843) 267-5538</span></a>
+              <a class="btn btn-ghost" href="mailto:privera@hubzonellc.com" data-i18n="bk.email">Email us</a>
+              <button type="button" class="btn btn-ghost" data-bk-retry data-i18n="bk.retry">Try again</button>
+            </div>
+            <p class="book-alt"><a id="bk-open" href="contact.html" target="_blank" rel="noopener"><span data-i18n="book.embed.open">Open the booking page</span> <span aria-hidden="true">↗</span></a></p>
+          </div>
+        </div>
+      </div>
+
       <div class="book-embed" id="book-embed" hidden>
         <div class="book-embed-head">
           <h2 data-i18n="book.embed.t">Choose a day and time</h2>
