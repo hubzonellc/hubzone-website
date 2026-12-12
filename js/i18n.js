@@ -301,7 +301,7 @@ window.HZ_ES = {
   "v2.faq.4q": "¿Cuán rápido me responden?",
   "v2.faq.4a": "En 1 día laborable. Un reclutador le responde por teléfono o correo electrónico, en inglés o español.",
   "v2.faq.5q": "Busco empleo. ¿Tiene algún costo para mí?",
-  "v2.faq.5a": "No. Quienes buscan empleo no pagan por solicitar ni por hablar con un reclutador.",
+  "v2.faq.5a": "Nunca. Quienes buscan empleo no pagan nada: ni por solicitar, ni por hablar con un reclutador, ni cuando les contratan.",
   "v2.faq.6q": "¿Tengo que hablar inglés y español?",
   "v2.faq.6a": "Depende del puesto. Cada anuncio indica lo que requiere. Puede solicitar y hablar con nosotros en cualquiera de los dos idiomas.",
   "v2.cta.text": "Reserve una llamada o vea los empleos abiertos. Una persona real le responde en 1 día laborable.",
