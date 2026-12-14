@@ -205,6 +205,65 @@
     attrs.push({ el: frame, attr: "title", key: "book.embed.frame", en: frame.title });
   }
 
+  /* ---------- Calm motion (Polish Pass 2026-12-14) ----------
+     Sections fade up once as they scroll in, and the two big track-record numbers count up once.
+     Off when the visitor asks for reduced motion, in old browsers, and on the booking page. */
+  function initMotion() {
+    var mq = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (!("IntersectionObserver" in window) || (mq && mq.matches)) return;
+    if (document.getElementById("book-layout")) return;
+
+    var picks = [".section-head", ".why-list > li", ".roles-grid > li", ".steps > li", ".fee-card", ".faq",
+      ".split > *", ".places > *", ".es-note", ".cta-band > *", ".offices > *", ".services-grid > *",
+      "main .check-list > li", "main .info-card"];
+    var seen = [], counts = [];
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var el = en.target;
+        io.unobserve(el);
+        el.classList.add("rv-in");
+        // hand the element back to its own hover styles once it has landed
+        setTimeout(function () {
+          el.classList.remove("rv", "rv-in");
+          el.style.removeProperty("--rv-d");
+        }, 1100);
+      });
+    }, { rootMargin: "0px 0px -6% 0px", threshold: 0.08 });
+    document.querySelectorAll(picks.join(",")).forEach(function (el) {
+      if (el.closest("form") || (el.parentElement && el.parentElement.closest(".rv"))) return;
+      var i = seen.indexOf(el.parentElement);
+      if (i < 0) { i = seen.push(el.parentElement) - 1; counts[i] = 0; }
+      var step = Math.min(counts[i]++, 4) * 80;
+      if (step) el.style.setProperty("--rv-d", step + "ms");
+      el.classList.add("rv");
+      io.observe(el);
+    });
+
+    // Track record: 30+ and 15K+ count up once (the final numbers never change)
+    var stats = document.querySelector(".stats-grid");
+    if (!stats) return;
+    var so = new IntersectionObserver(function (entries) {
+      if (!entries.some(function (en) { return en.isIntersecting; })) return;
+      so.disconnect();
+      stats.querySelectorAll(".stat-num").forEach(function (num) {
+        var node = num.firstChild;
+        if (!node || node.nodeType !== 3) return;
+        var m = /^(\d+)(K?)$/.exec(node.nodeValue.trim());
+        if (!m || +m[1] < 2) return;
+        var end = +m[1], tail = m[2], t0 = null;
+        function tick(now) {
+          if (t0 === null) t0 = now;
+          var p = Math.min(1, (now - t0) / 900);
+          node.nodeValue = Math.round(end * (1 - Math.pow(1 - p, 3))) + tail;
+          if (p < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      });
+    }, { threshold: 0.4 });
+    so.observe(stats);
+  }
+
   /* ---------- Boot ---------- */
   document.addEventListener("DOMContentLoaded", function () {
     collect();
@@ -221,5 +280,6 @@
     if (y) y.textContent = String(new Date().getFullYear());
     currentLang = readLang();
     apply(currentLang);
+    try { initMotion(); } catch (e) { /* motion is a nice-to-have: never block the page */ }
   });
 })();

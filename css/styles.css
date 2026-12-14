@@ -556,7 +556,7 @@ a.big:hover { color: var(--accent-strong); }
   padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px));
 }
 .footer-grid {
-  display: grid; grid-template-columns: minmax(0, 1.3fr) repeat(3, minmax(0, 1fr)); gap: 32px;
+  display: grid; grid-template-columns: minmax(0, 1.3fr) repeat(2, minmax(0, 1fr)); gap: 32px;
 }
 .footer-brand { display: grid; gap: 16px; align-content: start; }
 .footer-brand img { height: 52px; width: auto; }
@@ -571,6 +571,7 @@ a.big:hover { color: var(--accent-strong); }
 .footer-col a:hover { color: var(--accent-on-dark); text-decoration: underline; }
 .footer-col ul { list-style: none; display: grid; gap: 8px; }
 .office-mini strong { color: #fff; display: block; font-weight: 600; }
+.office-mini a { display: inline-block; margin-top: 4px; }
 .socials { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; }
 .socials a {
   width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
@@ -1107,3 +1108,65 @@ html[lang="es"] .es-to-es, html:not([lang="es"]) .es-to-en { display: none; }
 .track-list { gap: 12px; }
 .track-list strong { display: block; }
 .track-list span { color: var(--ink-soft, #475569); font-size: .95rem; }
+
+/* 12/14: Puerto Rico office phone label */
+.ph-tag { display: inline-block; width: fit-content; justify-self: start; align-self: start; margin-top: -4px; margin-left: 6px; padding: 1px 7px; border-radius: 999px; font-size: .72em; font-weight: 600; letter-spacing: .04em; opacity: .75; border: 1px solid currentColor; vertical-align: middle; }
+.info-card .ph-tag { display: inline-block; width: fit-content; justify-self: start; margin: -6px 0 6px; }
+
+/* =========================================================
+   Polish Pass (2026-12-14): the 10-item "unslop" checklist.
+   Visual only. All motion here is off under prefers-reduced-motion
+   (the "Motion" rule above kills animations and transitions; the
+   scroll fade-up is never switched on by js/main.js in that mode).
+   ========================================================= */
+
+/* 2. Hairlines: a card gets a border OR a shadow, not both */
+.form-shell { border: 0; }
+a.service:hover { border-color: transparent; }
+a.service-feature:hover { border-color: var(--navy); }
+
+/* 3. The hub ring pulses twice as a hello, then rests (it used to loop forever) */
+.gate-hub .pulse, .hub-link .pulse { animation-iteration-count: 2; animation-fill-mode: forwards; }
+
+/* 5. Breathing room */
+.page-hero { padding-block: clamp(48px, 6vw, 72px); }
+.path-head { padding-bottom: clamp(48px, 6vw, 72px); }
+@media (min-width: 901px) { .pull-up + .aside { padding-top: clamp(32px, 3.4vw, 44px); } }
+
+/* 6 + 7. Depth and grain on the big flat navy bands: one soft teal wash (low contrast, no glow)
+   and a tiny tiled noise at about 4%. Not on the footer or anything text-heavy. */
+:root {
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .09 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.page-hero {
+  background-image: var(--grain),
+    radial-gradient(900px 420px at 90% -20%, rgba(45, 212, 191, .11), transparent 70%),
+    linear-gradient(165deg, #14294b 0%, var(--navy) 62%);
+}
+.cta-section {
+  background-image: var(--grain),
+    radial-gradient(760px 340px at 8% 125%, rgba(45, 212, 191, .10), transparent 70%);
+}
+
+/* 9. Stagger: the top of each page arrives in order (label, headline, line, buttons, picture) */
+@keyframes rise-in { from { opacity: 0; transform: translateY(12px); } }
+.page-hero .wrap > *,
+.gate-lead > *, .gate-body,
+.tabpanel.is-entering .path-copy > *,
+.tabpanel.is-entering .path-photo,
+.tabpanel.is-entering #open-jobs,
+.tabpanel.is-entering .path-actions { animation: rise-in .55s cubic-bezier(.2, .7, .2, 1) both; }
+.page-hero .wrap > :nth-child(2), .tabpanel.is-entering .path-copy > :nth-child(2), .gate-lead > :nth-child(2) { animation-delay: 80ms; }
+.page-hero .wrap > :nth-child(3), .tabpanel.is-entering .path-copy > :nth-child(3) { animation-delay: 160ms; }
+.page-hero .wrap > :nth-child(4), .tabpanel.is-entering .path-copy > :nth-child(4) { animation-delay: 240ms; }
+.tabpanel.is-entering .path-photo, .tabpanel.is-entering #open-jobs { animation-delay: 320ms; }
+.tabpanel.is-entering .path-actions { animation-delay: 400ms; }
+.gate-body { animation-delay: 180ms; }
+.gate-panel--work .gate-body { animation-delay: 270ms; }
+
+/* 8 + 9. The rest of the page fades up once as it scrolls in (js/main.js adds .rv, then .rv-in).
+   Without JavaScript nothing is hidden. */
+.rv { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s cubic-bezier(.2, .7, .2, 1); transition-delay: var(--rv-d, 0ms); }
+.rv.rv-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .rv { opacity: 1 !important; transform: none !important; } }
+@media print { .rv { opacity: 1 !important; transform: none !important; } }

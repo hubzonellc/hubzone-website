@@ -292,7 +292,7 @@ window.HZ_ES = {
   "v2.fee.text": "Términos simples y claros. Le explicamos nuestra tarifa antes de comenzar cualquier búsqueda, y conversar no tiene costo.",
   "v2.story.eyebrow": "Nuestro fundador",
   "v2.story.p1": "Pedro E. Rivera lleva más de 30 años en el reclutamiento y ha colocado a más de 15,000 personas en empleos a lo largo de su carrera. Hub Zone se basa en lo que siempre funcionó: conversaciones uno a uno, conocimiento real de la industria y escuchar lo que cada persona quiere.",
-  "v2.story.p2": "Trabaja con profesionales de finanzas y contabilidad, y con las empresas que los contratan, en Carolina del Norte, Carolina del Sur y Puerto Rico.",
+  "v2.story.p2": "Por 30 años, ha trabajado con profesionales de finanzas y contabilidad, y con las empresas que los contratan, en Puerto Rico.",
   "v2.where.eyebrow": "Dónde trabajamos",
   "v2.where.title": "Carolina del Norte, Carolina del Sur y Puerto Rico",
   "v2.where.1t": "Carolina del Norte",
