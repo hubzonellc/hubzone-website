@@ -1170,3 +1170,11 @@ a.service-feature:hover { border-color: var(--navy); }
 .rv.rv-in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .rv { opacity: 1 !important; transform: none !important; } }
 @media print { .rv { opacity: 1 !important; transform: none !important; } }
+
+/* Polish Pass 12/16: calmer labels + card lift (see Polish Pass checks 11 + 13) */
+.eyebrow { gap: 0; }
+.eyebrow::before { display: none; }
+a.service { transition: translate .25s ease, box-shadow .25s ease, border-color .25s ease; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  a.service:hover { translate: 0 -3px; }
+}
