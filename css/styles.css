@@ -1178,3 +1178,77 @@ a.service { transition: translate .25s ease, box-shadow .25s ease, border-color 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   a.service:hover { translate: 0 -3px; }
 }
+
+/* =========================================================
+   Guided "Tell us what role you need" form (Hire Talent, 2026-12-17, js/guided-form.js)
+   One question per screen. Uses the site tokens only (navy + accent).
+   ========================================================= */
+.gf { display: grid; gap: 22px; }
+.gf-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.gf-count { font: 700 .8rem/1.2 var(--font-body); letter-spacing: .08em; text-transform: uppercase; color: var(--accent-strong); }
+.gf-time { color: var(--muted); font-size: var(--step--1); }
+.gf-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: -12px; }
+.gf-bar span { height: 6px; border-radius: 999px; background: var(--line); transition: background-color .3s ease; }
+.gf-bar span.is-on { background: var(--accent); }
+.gf-step { display: grid; gap: 18px; }
+.gf-q { font-size: var(--step-2); line-height: 1.2; color: var(--navy); }
+.gf-q:focus { outline: 0; }
+.gf-hint { color: var(--muted); margin-top: -8px; }
+.gf-sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.gf-set { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: 10px; }
+.gf-legend { padding: 0; margin-bottom: 10px; font-weight: 700; color: var(--ink); }
+.gf-chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.gf-chip { position: relative; display: inline-flex; cursor: pointer; }
+.gf-chip input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+.gf-chip span {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 50px; padding: 10px 18px;
+  border: 2px solid var(--line); border-radius: 999px; background: #fff; color: var(--navy);
+  font: 600 1.02rem/1.2 var(--font-body);
+  transition: border-color .15s, background-color .15s, color .15s;
+}
+.gf-chip:hover span { border-color: #b9c6d4; }
+.gf-chip input:focus-visible + span { outline: 3px solid var(--accent-strong); outline-offset: 2px; }
+.gf-chip input:checked + span { background: var(--navy); border-color: var(--navy); color: #fff; }
+.gf-chip input:checked + span::before {
+  content: ""; width: 14px; height: 14px; flex: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%232dd4bf' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+.gf-set.is-bad .gf-chip span { border-color: #e7a19b; }
+.gf .input.is-bad, .gf .input[aria-invalid="true"] { border-color: var(--danger); }
+.gf .consent-line:has(input.is-bad) { color: var(--danger); }
+.gf-err { color: var(--danger); font-size: var(--step--1); font-weight: 600; margin-top: -6px; }
+.gf-err a { color: var(--danger); font-weight: 700; }
+.gf-stepper { display: inline-grid; grid-template-columns: 56px 84px 56px; gap: 8px; align-items: center; justify-self: start; }
+.gf-stepper .input { text-align: center; padding-inline: 6px; font-weight: 700; -moz-appearance: textfield; }
+.gf-stepper .input::-webkit-outer-spin-button, .gf-stepper .input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.gf-step-btn {
+  width: 56px; height: 56px; border-radius: 50%; border: 2px solid var(--navy); background: #fff; color: var(--navy);
+  font: 700 1.5rem/1 var(--font-body); cursor: pointer; transition: background-color .15s, color .15s;
+}
+.gf-step-btn:hover { background: var(--navy); color: #fff; }
+.gf-nav { display: flex; align-items: center; gap: 12px; padding-top: 4px; }
+.gf-back {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 16px 0 4px;
+  border: 0; background: none; color: var(--navy); font: 700 var(--step-0)/1 var(--font-display); cursor: pointer;
+}
+.gf-back:hover { color: var(--accent-strong); }
+.gf-next { margin-left: auto; min-width: 180px; min-height: 58px; font-size: var(--step-1); }
+.gf.is-sending .gf-next { opacity: .75; cursor: progress; }
+.gf-alt { color: var(--muted); font-size: var(--step--1); border-top: 1px solid var(--line); padding-top: 16px; }
+.gf-alt a { font-weight: 700; }
+.gf-done { display: grid; gap: 14px; justify-items: start; }
+.gf-done-mark { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--navy); }
+.gf-done-mark svg { width: 30px; height: 30px; }
+.gf-done-main { font: 700 var(--step-1)/1.35 var(--font-display); color: var(--navy); }
+.gf-done .gf-hint { margin-top: 6px; }
+@keyframes gf-in-next { from { opacity: 0; transform: translateX(18px); } }
+@keyframes gf-in-back { from { opacity: 0; transform: translateX(-18px); } }
+.gf-in-next { animation: gf-in-next .32s cubic-bezier(.2, .7, .2, 1) both; }
+.gf-in-back { animation: gf-in-back .32s cubic-bezier(.2, .7, .2, 1) both; }
+@media (max-width: 480px) {
+  .gf-chip span { min-height: 48px; padding: 10px 15px; font-size: 1rem; }
+  .gf-next { flex: 1; min-width: 0; padding-inline: 16px; font-size: 1.1rem; white-space: nowrap; }
+  .gf-back { padding-right: 8px; }
+  .gf-time { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .gf-in-next, .gf-in-back { animation: none; } .gf-bar span { transition: none; } }

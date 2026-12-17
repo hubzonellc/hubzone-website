@@ -24,6 +24,7 @@
 <link rel="stylesheet" href="css/styles.css">
 <script src="js/i18n.js" defer></script>
 <script src="js/main.js" defer></script>
+<script src="js/guided-form.js" defer></script>
 <script src="data/candidates.js" defer></script>
 <script src="js/candidates.js" defer></script>
 <link rel="stylesheet" href="css/candidates.css">
@@ -67,6 +68,148 @@
 <section class="section" style="padding-top:0">
   <div class="wrap two-col">
     <div class="form-shell pull-up">
+      <!-- Guided "Tell us what role you need" form (2026-12-17, js/guided-form.js).
+           Shown only when JavaScript runs; the plain form below is the no-JS fallback
+           and the form Netlify detects. On send, the answers are copied into that form
+           (name, company, email, phone, roles_needed, notes = one-paragraph summary, consent)
+           and posted as Netlify form "company", so the Hub Zone Leads sheet + CRM get it unchanged. -->
+      <div class="gf" id="gf" role="group" aria-labelledby="gf-q1" hidden>
+        <div class="gf-top">
+          <p class="gf-count" id="gf-count" aria-live="polite">Step 1 of 4</p>
+          <p class="gf-time" data-i18n="gf.time">About 1 minute</p>
+        </div>
+        <div class="gf-bar" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+        <p class="hidden-field"><label>Don’t fill this out: <input id="gf-bot" tabindex="-1" autocomplete="off"></label></p>
+
+        <!-- Step 1: role -->
+        <div class="gf-step" data-step="1">
+          <h2 class="gf-q" id="gf-q1" tabindex="-1" data-i18n="gf.s1.q">What role do you need to fill?</h2>
+          <p class="gf-hint" data-i18n="gf.s1.hint">Type the job title, or pick an area below.</p>
+          <div class="field">
+            <label class="gf-sr" for="gf-role" data-i18n="gf.s1.label">Job title</label>
+            <input class="input" id="gf-role" type="text" autocomplete="off" maxlength="120" placeholder="e.g. Senior Accountant" data-i18n-attr="placeholder:gf.s1.ph">
+          </div>
+          <fieldset class="gf-set">
+            <legend class="gf-legend" data-i18n="gf.s1.area">Or pick an area</legend>
+            <div class="gf-chips">
+              <label class="gf-chip"><input type="radio" name="gf-area" value="Accounting / Finance"><span data-i18n="gf.area.acc">Accounting / Finance</span></label>
+              <label class="gf-chip"><input type="radio" name="gf-area" value="Executive / C-level"><span data-i18n="gf.area.exec">Executive / C-level</span></label>
+              <label class="gf-chip"><input type="radio" name="gf-area" value="HR"><span data-i18n="gf.area.hr">HR</span></label>
+              <label class="gf-chip"><input type="radio" name="gf-area" value="Operations"><span data-i18n="gf.area.ops">Operations</span></label>
+              <label class="gf-chip"><input type="radio" name="gf-area" value="Other"><span data-i18n="gf.other">Other</span></label>
+            </div>
+          </fieldset>
+          <p class="gf-err" data-err="role" role="alert" hidden data-i18n="gf.err.role">Type the job title, or pick an area.</p>
+          <p class="gf-err" data-err="roleOther" role="alert" hidden data-i18n="gf.err.roleOther">You picked Other: type the job title in the box.</p>
+        </div>
+
+        <!-- Step 2: level + how many -->
+        <div class="gf-step" data-step="2" hidden>
+          <h2 class="gf-q" tabindex="-1" data-i18n="gf.s2.q">What level, and how many people?</h2>
+          <fieldset class="gf-set">
+            <legend class="gf-legend" data-i18n="gf.s2.level">Level</legend>
+            <div class="gf-chips">
+              <label class="gf-chip"><input type="radio" name="gf-level" value="Entry"><span data-i18n="gf.lvl.entry">Entry</span></label>
+              <label class="gf-chip"><input type="radio" name="gf-level" value="Mid"><span data-i18n="gf.lvl.mid">Mid</span></label>
+              <label class="gf-chip"><input type="radio" name="gf-level" value="Senior"><span data-i18n="gf.lvl.senior">Senior</span></label>
+              <label class="gf-chip"><input type="radio" name="gf-level" value="Executive"><span data-i18n="gf.lvl.exec">Executive</span></label>
+            </div>
+          </fieldset>
+          <p class="gf-err" data-err="level" role="alert" hidden data-i18n="gf.err.level">Pick a level.</p>
+          <div class="field">
+            <label for="gf-count-in" data-i18n="gf.s2.count">How many people?</label>
+            <div class="gf-stepper">
+              <button type="button" class="gf-step-btn" data-count="-1" aria-label="One less" data-i18n-attr="aria-label:gf.less">−</button>
+              <input class="input" id="gf-count-in" type="number" inputmode="numeric" min="1" max="99" value="1">
+              <button type="button" class="gf-step-btn" data-count="1" aria-label="One more" data-i18n-attr="aria-label:gf.more">+</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3: where + how soon (North Carolina / South Carolina first, Puerto Rico stays an option) -->
+        <div class="gf-step" data-step="3" hidden>
+          <h2 class="gf-q" tabindex="-1" data-i18n="gf.s3.q">Where is the job, and how soon?</h2>
+          <fieldset class="gf-set">
+            <legend class="gf-legend" data-i18n="gf.s3.where">Where</legend>
+            <div class="gf-chips">
+              <label class="gf-chip"><input type="radio" name="gf-where" value="North Carolina"><span data-i18n="gf.loc.nc">North Carolina</span></label>
+              <label class="gf-chip"><input type="radio" name="gf-where" value="South Carolina"><span data-i18n="gf.loc.sc">South Carolina</span></label>
+              <label class="gf-chip"><input type="radio" name="gf-where" value="Puerto Rico"><span>Puerto Rico</span></label>
+              <label class="gf-chip"><input type="radio" name="gf-where" value="Remote"><span data-i18n="gf.loc.remote">Remote</span></label>
+              <label class="gf-chip"><input type="radio" name="gf-where" value="Other"><span data-i18n="gf.other">Other</span></label>
+            </div>
+          </fieldset>
+          <div class="field" id="gf-where-other-wrap" hidden>
+            <label for="gf-where-other" data-i18n="gf.s3.otherq">Which city or state?</label>
+            <input class="input" id="gf-where-other" type="text" autocomplete="off" maxlength="80">
+          </div>
+          <p class="gf-err" data-err="where" role="alert" hidden data-i18n="gf.err.where">Pick where the job is.</p>
+          <p class="gf-err" data-err="whereOther" role="alert" hidden data-i18n="gf.err.whereOther">Type the city or state.</p>
+          <fieldset class="gf-set">
+            <legend class="gf-legend" data-i18n="gf.s3.when">How soon?</legend>
+            <div class="gf-chips">
+              <label class="gf-chip"><input type="radio" name="gf-when" value="As soon as possible"><span data-i18n="gf.when.asap">As soon as possible</span></label>
+              <label class="gf-chip"><input type="radio" name="gf-when" value="In 1–3 months"><span data-i18n="gf.when.soon">In 1–3 months</span></label>
+              <label class="gf-chip"><input type="radio" name="gf-when" value="Just exploring"><span data-i18n="gf.when.explore">Just exploring</span></label>
+            </div>
+          </fieldset>
+          <p class="gf-err" data-err="when" role="alert" hidden data-i18n="gf.err.when">Pick how soon.</p>
+        </div>
+
+        <!-- Step 4: contact -->
+        <div class="gf-step" data-step="4" hidden>
+          <h2 class="gf-q" tabindex="-1" data-i18n="gf.s4.q">Who should we call?</h2>
+          <p class="gf-hint" data-i18n="gf.s4.hint">Last step. We’ll call you within 1 business day.</p>
+          <div class="field-row">
+            <div class="field">
+              <label for="gf-name" data-i18n="form.name">Full name</label>
+              <input class="input" id="gf-name" type="text" autocomplete="name" maxlength="100">
+            </div>
+            <div class="field">
+              <label for="gf-company" data-i18n="form.company">Company</label>
+              <input class="input" id="gf-company" type="text" autocomplete="organization" maxlength="120">
+            </div>
+            <div class="field">
+              <label for="gf-email" data-i18n="form.workemail">Work email</label>
+              <input class="input" id="gf-email" type="email" autocomplete="email" inputmode="email" maxlength="120">
+            </div>
+            <div class="field">
+              <label for="gf-phone" data-i18n="form.phone">Phone</label>
+              <input class="input" id="gf-phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="40">
+            </div>
+          </div>
+          <div class="field">
+            <label for="gf-time"><span data-i18n="book.form.time">Best time to call</span> <span class="opt" data-i18n="form.opt">(optional)</span></label>
+            <select class="select" id="gf-time">
+              <option value="" data-i18n="gf.time.any">Any time</option>
+              <option value="Morning" data-i18n="gf.time.am">Morning</option>
+              <option value="Afternoon" data-i18n="gf.time.pm">Afternoon</option>
+              <option value="Evening" data-i18n="gf.time.eve">Evening</option>
+            </select>
+          </div>
+          <label class="consent-line" for="gf-consent"><input id="gf-consent" type="checkbox" value="yes"> <span data-i18n="book.form.consent">I agree that Hub Zone can contact me about this request.</span></label>
+          <p class="gf-err" data-err="contact" role="alert" hidden></p>
+          <p class="fine" data-i18n="form.hfine">No cost to talk. We’ll explain options and pricing on the call.</p>
+          <p class="gf-err" data-err="send" role="alert" hidden><span data-i18n="gf.err.send">That didn’t go through. Try again, or call us at</span> <a href="tel:+18432675538">(843) 267-5538</a>.</p>
+        </div>
+
+        <div class="gf-nav">
+          <button type="button" class="gf-back" id="gf-back" hidden><span aria-hidden="true">←</span> <span data-i18n="gf.back">Back</span></button>
+          <button type="button" class="btn btn-primary gf-next" id="gf-next"><span class="gf-next-label" data-i18n="gf.next">Next</span><span class="gf-send-label" data-i18n="form.send.hire" hidden>Send request</span><span class="gf-wait-label" data-i18n="gf.sending" hidden>Sending…</span> <span class="arrow" aria-hidden="true">→</span></button>
+        </div>
+        <p class="gf-alt"><span data-i18n="gf.alt">Rather just talk?</span> <a href="book-a-call.html" data-book data-i18n="gf.alt.link">Book a call</a></p>
+
+        <!-- Done -->
+        <div class="gf-done" id="gf-done" hidden>
+          <span class="gf-done-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <h2 class="gf-q" id="gf-done-title" tabindex="-1">Thanks!</h2>
+          <p class="gf-done-main" data-i18n="gf.done.p">Pedro will call you within 1 business day, in English or Spanish.</p>
+          <p class="gf-hint" data-i18n="gf.done.book">Rather pick the time yourself?</p>
+          <a class="btn btn-navy" href="book-a-call.html" data-book><span data-i18n="gf.done.btn">Book a time now</span> <span class="arrow" aria-hidden="true">→</span></a>
+          <p class="fine"><span data-i18n="gf.done.sooner">Need us sooner? Call</span> <a href="tel:+18432675538">(843) 267-5538</a>.</p>
+        </div>
+      </div>
+
       <form class="form" name="company" method="POST" action="/thank-you.html" data-netlify="true" netlify-honeypot="bot-field">
           <input type="hidden" name="form-name" value="company">
           <input type="hidden" name="language" value="en">
@@ -96,6 +239,7 @@
             <label for="h-notes"><span data-i18n="form.hnotes">Anything else? Timeline, location, pay range</span> <span data-i18n="form.opt" class="opt">(optional)</span></label>
             <textarea class="textarea" id="h-notes" name="notes" rows="4"></textarea>
           </div>
+          <label class="consent-line" for="h-consent"><input id="h-consent" name="consent" type="checkbox" value="yes" required> <span data-i18n="book.form.consent">I agree that Hub Zone can contact me about this request.</span></label>
           <div class="form-foot">
             <button class="btn btn-primary btn-block" type="submit"><span data-i18n="form.send.hire">Send request</span> <span class="arrow" aria-hidden="true">→</span></button>
             <p class="fine"><span data-i18n="form.hfine">No cost to talk. We’ll explain options and pricing on the call.</span></p>
