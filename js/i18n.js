@@ -246,6 +246,8 @@ window.HZ_ES = {
   "v2.h1": "Reclutadores bilingües de <span class=\"accent\">finanzas y contabilidad</span>",
   "v2.lede": "Para empresas en Carolina del Norte, Carolina del Sur y Puerto Rico. Un solo reclutador, en inglés o español, desde la primera llamada hasta el primer día de trabajo.",
   "v2.book": "Reserve una llamada",
+  "v4.role.btn": "Cuéntenos del puesto",
+  "v4.hire.cta.text": "Cuéntenos del puesto en 1 minuto, o reserve una llamada. Una persona real le responde en 1 día laborable.",
   "v2.seejobs": "Ver empleos abiertos",
   "v2.alt.hero": "Un espacio de trabajo de finanzas con gráficas en una laptop y un monitor",
   "v2.alt.accountant": "Manos usando una calculadora sobre un libro de contabilidad",

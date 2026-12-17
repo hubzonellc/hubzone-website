@@ -1193,6 +1193,7 @@ a.service { transition: translate .25s ease, box-shadow .25s ease, border-color 
 .gf-step { display: grid; gap: 18px; }
 .gf-q { font-size: var(--step-2); line-height: 1.2; color: var(--navy); }
 .gf-q:focus { outline: 0; }
+#gate-title:focus { outline: 0; } /* 12/17: focused by script for screen readers; no box on screen */
 .gf-hint { color: var(--muted); margin-top: -8px; }
 .gf-sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .gf-set { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: 10px; }
